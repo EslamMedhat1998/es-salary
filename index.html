@@ -257,6 +257,8 @@ header.top h1{font-size:24px;font-weight:800}
 .okb.y{background:#e0a526}.okb.g{background:transparent;color:var(--muted);border:1px solid var(--line)}
 .tagc{display:inline-block;background:var(--brand-soft);color:var(--brand);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700}
 .optl{display:grid;gap:6px;margin:8px 0}
+.subh,.subr{display:grid;grid-template-columns:1.4fr 1fr 0.8fr 28px;gap:6px;align-items:center;margin:4px 0}.subh span{font-size:12px;color:var(--muted)}.subr input{width:100%;box-sizing:border-box;padding:6px 8px;text-align:center}
+.memo{background:var(--brand-soft);border:1.5px solid var(--brand);border-radius:14px;padding:10px 12px;margin:10px 0}.memo b{display:block}.memo small{color:var(--muted)}
 .dirb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.dirb button{border:1.5px solid var(--line);border-radius:14px;padding:12px;font:inherit;font-weight:700;background:var(--card);color:inherit;cursor:pointer}.dirb button.on{border-color:var(--brand);background:var(--brand-soft)}
 .optl .o{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;background:var(--card)}
 .optl .o.on{border-color:var(--brand);background:var(--brand-soft)}
@@ -321,6 +323,7 @@ header.top h1{font-size:24px;font-weight:800}
 
   <section class="page" id="p-settings">
     <div class="card" id="bankCard"></div>
+    <div class="card set" id="subCard"></div>
     <div class="card set" id="placeCard"></div>
     <div class="card">
       <h2 data-t="look"></h2>
@@ -536,7 +539,7 @@ Object.assign(T.ar,{tDep:'إيداع كاش',oDepCash:'من الكاش اللي 
  owe:'عليك',prepaid:'زيادة',limitL:'الليميت',availL:'المتاح',availMsg:'المتاح من آخر رسالة',matchBank:'مطابق لرصيد البنك',bankSays:'البنك',appSays:'الأبليكيشن',noOpenLoans:'مفيش سلف مفتوحة',openLoansN:'سلف مفتوحة',inHand:'في إيدك',
  toCib:'هيروحوا جنيه في CIB EGP',pullNow:'اسحب الرسايل',close2:'رجوع',bankOps:'عمليات البنك',needAns:'محتاجة إجابة',readyL:'اتسجلت لوحدها',skipL:'اتشالت لوحدها',confirmAll:'أكّد الكل',confirm:'تأكيد',
  askBan:'محتاجة إجابة',askBanS:'{a} محتاجة إجابة · {r} جاهزين',linkBan:'اربط رسايل البنك',linkBanS:'علشان المصاريف تتسجل لوحدها',
- choose:'اختار',whatIs:'ده إيه؟',dirQ:'الفلوس دي:',dirIn:'جاتلي',dirOut:'طلعت مني',needDir:'اختار جاتلك ولا طلعت منك',noIb:'مفيش عمليات مستنية',gotN:'وصل {n} عملية جديدة من البنك',noNew:'مفيش رسايل جديدة',pullFail:'ما قدرتش أوصل للشيت',keyBad:'كلمة السر مش مطابقة',
+ choose:'اختار',whatIs:'ده إيه؟',feeFx:'رسوم تحويل عملة',ccFeeP:'رسوم كريدت شهرية',diffL:'الفرق',gapBtn:'سجّل الفرق {x} رسوم بنك',subLearn:'اتسجل، وهفتكر رسوم الاشتراك ده',memoS:'نفس المبلغ اللي سجلته المرة اللي فاتت',ccFeeS:'رسوم الكريدت الشهرية',ccFeeS2:'بتتسجل لوحدها يوم 1 كل شهر',subsT:'رسوم الاشتراكات (Apple)',subsHint:'لما تيجي رسالة APPLE.COM BILL بنفس المبلغ، رسومها بتتسجل لوحدها',subN:'الاشتراك',subA:'السعر',subF:'الرسوم',subAdd:'زوّد اشتراك',subNeed:'محتاج تحوّل كل شهر',dirQ:'الفلوس دي:',dirIn:'جاتلي',dirOut:'طلعت مني',needDir:'اختار جاتلك ولا طلعت منك',noIb:'مفيش عمليات مستنية',gotN:'وصل {n} عملية جديدة من البنك',noNew:'مفيش رسايل جديدة',pullFail:'ما قدرتش أوصل للشيت',keyBad:'كلمة السر مش مطابقة',
  tDebit:'صرف بالكارت',tCredit:'صرف بالكريدت',tAtm:'سحب ATM',tCcPay:'سداد الكريدت',tAcct:'تحويل لحساب تاني',tIpOut:'تحويل لحظي (إنستاباي)',tIpIn:'تحويل لحظي جالك',tRefund:'فلوس رجعت للكارت',tUnknown:'رسالة من البنك',
  oSpend:'صرف',oSpendS:'حاجة اشتريتها أو دفعتها',oGive:'اديتها لحد (مش سلفة)',oGiveS:'تتحسب صرف',oLoan:'سلفة',oLoanS:'تروح Out Budget وتستنى ترجع',oCash:'خدت كاش بداله',oCashS:'يدخل بند الكاش · مش صرف',
  oHoldOut:'سلّمت فلوس مش بتاعتي',oHoldOutS:'مش صرف',oCcPay:'سداد الكريدت كارد',oCcPayS:'مش صرف، الصرف اتحسب وقت الشرا',oOwnOut:'لحساب ليا',oOwnIn:'من حساب ليا',oOwnS:'مش دخل ولا صرف',
@@ -551,7 +554,7 @@ Object.assign(T.en,{tDep:'Cash deposit',oDepCash:'From my cash',oDepCashS:'Cash 
  owe:'You owe',prepaid:'Prepaid',limitL:'Limit',availL:'Available',availMsg:'Available (last SMS)',matchBank:'Matches the bank',bankSays:'Bank',appSays:'App',noOpenLoans:'No open loans',openLoansN:'open loans',inHand:'in hand',
  toCib:'Goes as EGP to CIB EGP',pullNow:'Get messages',close2:'Back',bankOps:'Bank transactions',needAns:'Needs an answer',readyL:'Recorded automatically',skipL:'Removed automatically',confirmAll:'Confirm all',confirm:'Confirm',
  askBan:'Needs an answer',askBanS:'{a} need an answer · {r} ready',linkBan:'Link bank messages',linkBanS:'so spending records itself',
- choose:'Choose',whatIs:'What is this?',dirQ:'This money:',dirIn:'Came in',dirOut:'Went out',needDir:'Choose in or out',noIb:'Nothing waiting',gotN:'{n} new bank transactions',noNew:'No new messages',pullFail:'Could not reach the sheet',keyBad:'Wrong password',
+ choose:'Choose',whatIs:'What is this?',feeFx:'Foreign exchange fee',ccFeeP:'Monthly card fee',diffL:'Difference',gapBtn:'Record the {x} difference as a bank fee',subLearn:'Saved, and I will remember this subscription fee',memoS:'Same amount as last time',ccFeeS:'Monthly credit card fee',ccFeeS2:'Recorded automatically on the 1st',subsT:'Subscription fees (Apple)',subsHint:'When an APPLE.COM BILL message has this amount, its fee is recorded automatically',subN:'Subscription',subA:'Price',subF:'Fee',subAdd:'Add subscription',subNeed:'Transfer every month',dirQ:'This money:',dirIn:'Came in',dirOut:'Went out',needDir:'Choose in or out',noIb:'Nothing waiting',gotN:'{n} new bank transactions',noNew:'No new messages',pullFail:'Could not reach the sheet',keyBad:'Wrong password',
  tDebit:'Card payment',tCredit:'Credit card payment',tAtm:'ATM withdrawal',tCcPay:'Credit card payment-off',tAcct:'Transfer to another account',tIpOut:'InstaPay sent',tIpIn:'InstaPay received',tRefund:'Refund to card',tUnknown:'Bank message',
  oSpend:'Spending',oSpendS:'Something you bought or paid',oGive:'Gave it to someone (not a loan)',oGiveS:'Counts as spending',oLoan:'Loan',oLoanS:'Goes to Out Budget until returned',oCash:'Got cash for it',oCashS:'Goes to Cash · not spending',
  oHoldOut:'Handed over money that is not mine',oHoldOutS:'Not spending',oCcPay:'Credit card payment',oCcPayS:'Not spending; counted when you bought',oOwnOut:'To my own account',oOwnIn:'From my own account',oOwnS:'Not income or spending',
@@ -591,8 +594,8 @@ const amt=(x,pid)=>isE(pid)?(x.cur==='EGP'&&x.orig!=null?x.orig:x.usd*(x.rate||R
 const nowUsd=(pid,v)=>isE(pid)?v/R():v;
 const fP=(pid,v)=>isE(pid)?fEx(v):fU(v);
 const fAlt=(pid,v)=>t('equiv')+' '+(isE(pid)?fU(v/R()):fEu(v));
-function bal(pid,exceptId){const p=pk(pid);let b=+(p&&p.opening)||0;
-  for(const x of S.tx){if(x.id===exceptId)continue;
+function bal(pid,exceptId,upto){const p=pk(pid);let b=+(p&&p.opening)||0;
+  for(const x of S.tx){if(x.id===exceptId)continue;if(upto&&x.date>upto)continue;
     if(x.kind==='in'&&x.pocket===pid)b+=amt(x,pid);
     else if(x.kind==='out'&&x.pocket===pid)b-=amt(x,pid);
     else if(x.kind==='move'){if(x.pocket===pid)b-=amt(x,pid);if(x.to===pid)b+=amt(x,pid)}
@@ -680,7 +683,8 @@ function renderHome(){
         extra=`<div class="lots"><div><span>${t('bankSays')} (${esc(bk.d||'')})</span><b><bdi>${fEx(bk.v)}</bdi></b></div><div><span>${t('appSays')}</span><b class="${ok?'pos':'neg'}"><bdi>${fEx(b)}</bdi></b></div></div>`}
       const ho=holdsOpen();if(ho>0.004){extra+=`<div class="lots"><div><span>${t('holdsOpen')}</span><b class="neg"><bdi>${fEx(ho)}</bdi></b></div></div>`;sub+=' · '+t('holdsOpen')+' '+fEx(ho)}}
     if(p.credit){const L=+(S.settings.ccLimit||16600),av=L+b;head=b<-0.004?t('owe')+' '+fEx(-b):'+'+fEx(Math.max(b,0));sub=(b<-0.004?'':t('prepaid')+' · ')+t('availL')+' '+fEx(av);bar=b<-0.004&&L?-b/L*100:null;
-      const bk=S.bank&&S.bank.cc;extra=`<div class="lots"><div><span>${t('limitL')}</span><b><bdi>${fEx(L)}</bdi></b></div><div><span>${t('availL')}</span><b><bdi>${fEx(av)}</bdi></b></div>${bk?`<div><span>${t('availMsg')} (${esc(bk.d||'')})</span><b class="${Math.abs(bk.v-av)<1?'pos':'neg'}"><bdi>${fEx(bk.v)}</bdi></b></div>`:''}</div>`}
+      const bk=S.bank&&S.bank.cc;extra=`<div class="lots"><div><span>${t('limitL')}</span><b><bdi>${fEx(L)}</bdi></b></div><div><span>${t('availL')}</span><b><bdi>${fEx(av)}</bdi></b></div>${bk?`<div><span>${t('availMsg')} (${esc(bk.d||'')})</span><b class="${Math.abs(bk.v-av)<1?'pos':'neg'}"><bdi>${fEx(bk.v)}</bdi></b></div>`:''}</div>`;
+      {const g=ccGap();if(g>0.004)extra+=`<div class="lots"><div><span>${t('diffL')}</span><b class="neg"><bdi>−${fEx(g)}</bdi></b></div></div><button class="btn ghost" style="width:100%;margin-top:8px" data-act="ccgap">${t('gapBtn').replace('{x}',fEx(g))}</button>`}}
     if(p.id==='cash')sub=mline(p.id);
     const inner=p.credit?`${extra}<div class="m"><span class="s">${mline(p.id)}</span></div>`:`${isE(p.id)?'':wasNow2(b)}${extra}${p.id===lentPk()||p.id==='cib'?`<div class="m"><span class="s">${mline(p.id)}</span></div>`:''}`;
     return tile(p,head,sub,inner,'',p.credit?bar:null,p.credit?'':fAlt(p.id,b))}).join('');
@@ -1086,6 +1090,19 @@ let openPk=null;
 const pkey=s=>String(s||'').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g,' ').trim().split(' ').slice(0,3).join(' ');
 const NEWCATS=[['n_fee','رسوم بنك','Bank fees'],['n_trans','مواصلات','Transport'],['n_orders','طلبات','Delivery'],['n_bfast','فطار','Breakfast'],['n_out','خروجة','Outing'],['n_drink','شرب/قهوة','Drinks/Coffee'],['n_cafe','كافيه','Cafe'],['n_gift','هدايا','Gifts'],['n_give','اديت لحد','Gave someone'],['n_subs','اشتراكات','Subscriptions']];
 const BUILTIN_PLACES=[['uber','Uber','c2'],['careem','Careem','c2'],['indrive','inDrive','c2'],['didi','DiDi','c2'],['carrefour','كارفور','c1'],['apple com','Apple','n_subs'],['talabat','طلبات','n_orders'],['google','Google','n_subs'],['anghami','Anghami','n_subs'],['netflix','Netflix','n_subs'],['spotify','Spotify','n_subs']];
+function ccGap(){const bk=S.bank&&S.bank.cc;if(!bk||!bk.ts)return 0;const d=bk.ts.slice(0,10);
+  if((S.inbox||[]).some(i=>!i.st&&srcPk(i)==='cc'&&i.date<=d))return 0;
+  const av=+(S.settings.ccLimit||16600)+bal('cc',null,d);const g=r2(av-bk.v);return g>=0.01&&g<500?g:0}
+function recGap(){const g=ccGap();if(!g)return;const d=S.bank.cc.ts.slice(0,10),r=R();
+  S.tx.push({id:uid(),ts:Date.now(),kind:'out',pocket:'cc',cur:'EGP',orig:g,usd:Math.round(g/r*10000)/10000,rate:r,month:d.slice(0,7),date:d,cat:cat('n_fee')?'n_fee':'c10',place:t('feeFx'),note:'',src:'gap'});
+  const L=S.tx.filter(x=>x.pocket==='cc'&&x.kind==='out'&&x.src==='sms'&&/apple/i.test(x.place||'')&&x.cat==='n_subs'&&dayDiff(x.date,d)<=5&&!(S.settings.subs||[]).some(sb=>Math.abs(sb.a-x.orig)<0.01));
+  if(L.length===1){S.settings.subs.push({n:L[0].place||'Apple',a:L[0].orig,f:g});toast(t('subLearn'))}else toast(t('saved'));save();render()}
+function ccMonthly(){const f=+(S.settings.ccFee||0);if(!(f>0)||!pk('cc')||!S.settings.ccFeeFrom)return;const r=R();
+  let [y,m]=S.settings.ccFeeFrom.split('-').map(Number);const now=today().slice(0,7);let added=false;
+  while((y+'-'+pad(m))<=now){const k=y+'-'+pad(m);if(!S.tx.some(x=>x.smsId==='ccfee-'+k))
+      {S.tx.push({id:uid(),ts:Date.now(),kind:'out',pocket:'cc',cur:'EGP',orig:f,usd:Math.round(f/r*10000)/10000,rate:r,month:k,date:k+'-01',cat:cat('n_fee')?'n_fee':'c10',place:t('ccFeeP'),note:'',src:'auto',smsId:'ccfee-'+k});added=true}
+    m++;if(m>12){m=1;y++}}
+  if(added)save()}
 function migrate10(){
   if(!pk('cib'))S.pockets.push({id:'cib',name:{ar:'CIB EGP',en:'CIB EGP'},cur:'EGP',color:'#2f6fe0',opening:0});
   if(!pk('cc'))S.pockets.push({id:'cc',name:{ar:'الكريدت كارد',en:'Credit card'},cur:'EGP',color:'#e5484d',opening:0,credit:true});
@@ -1096,6 +1113,10 @@ function migrate10(){
   S.inbox=S.inbox||[];S.smsSeen=S.smsSeen||{};S.smsDone=S.smsDone||[];S.bank=S.bank||{};
   if(!S.settings.ccLimit)S.settings.ccLimit=16600;
   if(S.settings.atmFee==null)S.settings.atmFee=5;
+  if(S.settings.ccFee==null)S.settings.ccFee=25;
+  if(!S.settings.ccFeeFrom){const d=new Date();d.setMonth(d.getMonth()+1,1);S.settings.ccFeeFrom=d.getFullYear()+'-'+pad(d.getMonth()+1)}
+  if(!S.settings.subs)S.settings.subs=[{n:'iCloud',a:179.99,f:5.39},{n:'iCloud 2',a:179.99,f:5.39},{n:'Google',a:94.99,f:2.84},{n:'أنغامي',a:104.99,f:1.53}];
+  if(!S.settings.ipMemo)S.settings.ipMemo={'320':{place:'فاتورة الموبايل',cat:'n_subs'}};
   if(!S.settings.cards)S.settings.cards={'6565':'cib','0298':'cib','5016':'cc'};
   S.v10=true}
 function placeCat(place){const k=pkey(place);if(!k)return null;const P=S.places||{};if(P[k]&&cat(P[k].cat))return P[k];
@@ -1135,7 +1156,10 @@ function parseSms(raw,at){const s=String(raw||'').replace(/[\u200b-\u200f\u202a-
   const inc=/(?:إلى|الى|إلي|الي) ?حساب|إيداع|ايداع|اضافة|إضافة|credited|received/i.test(s);
   return R0({amb:1,type:inc?'unknownIn':'unknown',amt:m?num(m[1]||m[2]):0,card:(s.match(/(\d{4})(?!\d)/)||[])[1]||''})}
 const r2=v=>Math.round(v*100)/100;
+const isApple=it=>it.type==='credit'&&/apple\s*\.?\s*com/i.test(it.place||'');
+const subOf=it=>isApple(it)?(S.settings.subs||[]).find(x=>Math.abs(x.a-it.amt)<0.01)||null:null;
 function feeOf(it){if(it.type==='atm'&&!/\bcib\b/i.test(it.place||''))return r2(+(S.settings.atmFee??5)||0);
+  {const sb=subOf(it);if(sb)return r2(+sb.f||0)}
   if(it.type==='ipout')return r2(Math.min(20,Math.max(0.5,it.amt*0.001)));return 0}
 const srcPk=it=>(S.settings.cards||{})[it.card]||(it.type==='credit'?'cc':'cib');
 const dayDiff=(a,b)=>Math.abs((new Date(a+'T00:00')-new Date(b+'T00:00'))/864e5);
@@ -1189,7 +1213,8 @@ function applyItem(it,ch,o){o=o||{};const r=R(),date=it.date||today(),pid=srcPk(
   const push=x=>S.tx.push(Object.assign({},base,x));
   if(ch==='spend'||ch==='give'){const c=ch==='give'?(cat('n_give')?'n_give':o.cat):o.cat;const place=(o.place||'').trim();
     push({kind:'out',pocket:['ipout','acct','unknownOut'].includes(it.type)?'cib':pid,cat:c||'c10',place:place||null});
-    if(place&&c&&o.remember!==false&&ch==='spend'){S.places[pkey(it.place||place)]={name:place,cat:c};if(pkey(place)!==pkey(it.place||place))S.places[pkey(place)]={name:place,cat:c}}}
+    if(it.type==='ipout'&&ch==='spend'&&place&&c){S.settings.ipMemo=S.settings.ipMemo||{};S.settings.ipMemo[String(+it.amt)]={place,cat:c}}
+    if(place&&c&&o.remember!==false&&ch==='spend'&&it.type!=='ipout'){S.places[pkey(it.place||place)]={name:place,cat:c};if(pkey(place)!==pkey(it.place||place))S.places[pkey(place)]={name:place,cat:c}}}
   else if(ch==='cash')push({kind:'move',pocket:'cib',to:'cash',note:o.note||(it.type==='atm'?it.place:'')});
   else if(ch==='depCash')push({kind:'move',pocket:'cash',to:'cib',note:it.place||''});
   else if(ch==='cashIn')push({kind:'move',pocket:'cash',to:'cib',sub:'xch'});
@@ -1203,11 +1228,11 @@ function applyItem(it,ch,o){o=o||{};const r=R(),date=it.date||today(),pid=srcPk(
   else if(ch==='own')push(it.type==='ipin'||it.type==='unknownIn'?{kind:'in',sub:'own',pocket:'cib'}:{kind:'out',sub:'own',pocket:'cib',cat:null});
   else if(ch==='refund')push({kind:'in',sub:'refund',pocket:pid,note:it.place||''});
   else if(ch==='dup'){const d=dupTx(it);if(d)d.smsId=it.id}
-  {const f=feeOf(it);if(f>0&&ch!=='ignore'){S.tx.push(Object.assign({},base,{id:uid(),ts:Date.now()+1,kind:'out',pocket:'cib',cat:cat('n_fee')?'n_fee':'c10',place:it.type==='atm'?t('feeAtm'):t('feeIp'),orig:f,usd:Math.round(f/r*10000)/10000,note:'',smsId:it.id+'-fee'}))}}
+  {const f=feeOf(it);if(f>0&&ch!=='ignore'){S.tx.push(Object.assign({},base,{id:uid(),ts:Date.now()+1,kind:'out',pocket:it.type==='credit'?'cc':'cib',cat:cat('n_fee')?'n_fee':'c10',place:it.type==='atm'?t('feeAtm'):it.type==='credit'?t('feeFx'):t('feeIp'),orig:f,usd:Math.round(f/r*10000)/10000,note:'',smsId:it.id+'-fee'}))}}
   S.smsDone=(S.smsDone||[]).filter(d=>Date.now()-d.t<20*864e5);S.smsDone.push({type:it.type,as:ch,amt:it.amt,date,t:Date.now()});
   if(it.payOf){const a=S.inbox.find(i=>i.id===it.payOf);if(a)S.inbox=S.inbox.filter(i=>i!==a)}
   S.inbox=S.inbox.filter(i=>i!==it);return true}
-function readyApply(it){const pc=placeCat(it.place);
+function readyApply(it){const pc=placeCat(it.place);const sb=subOf(it);if(sb&&cat('n_subs'))return applyItem(it,'spend',{cat:'n_subs',place:sb.n,remember:false});
   if(it.type==='debit'||it.type==='credit')return applyItem(it,'spend',{cat:pc&&pc.cat,place:pc?pc.name:it.place,remember:false});
   return applyItem(it,defChoice(it),{})}
 
@@ -1229,13 +1254,15 @@ $('#ibBody').onclick=e=>{const a=e.target.closest('[data-ask]');if(a){openAsk(a.
   const x=e.target.closest('[data-ibx]');if(x){S.inbox=S.inbox.filter(i=>i.id!==x.dataset.ibx);save();render();renderInbox()}};
 $('#ibPull').onclick=()=>pullInbox(true);
 let akIt=null,akCh=null,akCat=null,akLoan=null;
-function openAsk(id){akIt=S.inbox.find(i=>i.id===id);if(!akIt)return;akCh=defChoice(akIt);const pc=placeCat(akIt.place);akCat=pc?pc.cat:null;akLoan=null;drawAsk();$('#mAsk').classList.add('open');$('#mAsk .modal').scrollTop=0}
+const ipMemo=it=>it.type==='ipout'&&(S.settings.ipMemo||{})[String(+it.amt)]||null;
+function openAsk(id){akIt=S.inbox.find(i=>i.id===id);if(!akIt)return;akCh=defChoice(akIt);const pc=placeCat(akIt.place);akCat=pc?pc.cat:null;{const mm=ipMemo(akIt);if(mm&&cat(mm.cat)&&!dupTx(akIt)){akCh='spend';akCat=mm.cat}}akLoan=null;drawAsk();$('#mAsk').classList.add('open');$('#mAsk .modal').scrollTop=0}
 function drawAsk(){const it=akIt;const pc=placeCat(it.place);const L=choicesFor(it);
   let h=`<div class="it" style="margin-top:4px"><div class="top2"><span>${esc(iTitle(it))}</span><span style="text-align:end"><bdi>${iSign(it)}${fEx(it.amt)}</bdi>${feeOf(it)?`<small style="display:block;font-size:11.5px;color:var(--muted)">+ ${t('feeL')} <bdi>${fEx(feeOf(it))}</bdi></small>`:''}</span></div><div class="sub2">${esc(iDate(it))} · ${esc(pn(srcPk(it)))}${it.ap?' · Apple Pay':''}</div>${it.type==='ipin'?'':`<div class="raw">${esc(it.text)}</div>`}</div>`;
+  {const mm=ipMemo(it);if(mm&&cat(mm.cat))h+=`<div class="memo"><b>${esc(mm.place)} · ${esc(nm(cat(mm.cat).name))}</b><small>${t('memoS')}</small></div>`}
   if(it.amb)h+=`<div class="lbl">${t('dirQ')}</div><div class="dirb"><button class="${it.type==='unknownIn'?'on':''}" data-dir="in">⬇ ${t('dirIn')}</button><button class="${it.type==='unknownOut'?'on':''}" data-dir="out">⬆ ${t('dirOut')}</button></div>`;
   if(!L.length){$('#akBody').innerHTML=h;return}
   if(L.length>2||it.type!=='debit'&&it.type!=='credit')h+=`<div class="lbl">${t('whatIs')}</div><div class="optl">${L.map(([k,a,b])=>`<div class="o ${k===akCh?'on':''}" data-ch="${k}"><b>${t(a)}</b>${b?`<small>${t(b)}</small>`:''}</div>`).join('')}</div>`;
-  if(akCh==='spend'){h+=`<label class="f"><span>${t('place')}</span><input id="akPlace" value="${esc(pc?pc.name:(it.place||''))}" list="placeList" autocomplete="off"></label>
+  if(akCh==='spend'){h+=`<label class="f"><span>${t('place')}</span><input id="akPlace" value="${esc(ipMemo(it)?ipMemo(it).place:pc?pc.name:(it.place||''))}" list="placeList" autocomplete="off"></label>
      <div class="lbl">${t('category')}</div><div class="chips" id="akCats">${S.cats.map(c=>`<button class="chip ${c.id===akCat?'on':''}" data-akc="${c.id}">${esc(nm(c.name))}</button>`).join('')}</div>
      <label class="chkl"><input type="checkbox" id="akRem" checked>${t('remember')}</label>`}
   if(akCh==='give'||akCh==='holdOut'||akCh==='holdIn'||akCh==='cash'&&it.type!=='atm')h+=`<label class="f"><span>${t(akCh==='holdIn'?'whoOpt':'toWhom')}</span><input id="akNote" autocomplete="off"></label>`;
@@ -1271,16 +1298,28 @@ function renderBankCard(){const k=getKey(),lp=S.settings.lastPull;
    <div class="r"><span>${t('fromLbl')}</span><span>${esc(S.settings.smsFrom||'—')}</span></div>
    <div class="r"><span>${t('feeAtmS')}</span><span><input id="atmFeeIn" type="text" inputmode="decimal" value="${+(S.settings.atmFee??5)}" style="width:70px;text-align:center;padding:4px 6px"> ${t('egp')}</span></div>
    <div class="r"><span>${t('feeIpS')}</span><span>0.1% <small class="muted">(0.5 – 20 ${t('egp')})</small></span></div>
+   <div class="r"><span>${t('ccFeeS')}<small class="muted" style="display:block">${t('ccFeeS2')}</small></span><span><input id="ccFeeIn" type="text" inputmode="decimal" value="${+(S.settings.ccFee??25)}" style="width:70px;text-align:center;padding:4px 6px"> ${t('egp')}</span></div>
    <div class="r"><span>6565 · 0298</span><span>${esc(pn('cib'))}</span></div><div class="r"><span>5016 · ${t('limitL')} ${fEx(+(S.settings.ccLimit||16600))}</span><span>${esc(pn('cc'))}</span></div></div>
    <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="flex:1" data-act="golink">${t('goSet')}</button><button class="btn ghost" style="flex:1" id="bkPull">↻ ${t('pullNow')}</button></div>`;
   $('#bkPull').onclick=()=>pullInbox(true);
   $('#atmFeeIn').onchange=e=>{const v=parseFloat(e.target.value);if(v>=0){S.settings.atmFee=v;save();toast(t('saved'))}};
+  $('#ccFeeIn').onchange=e=>{const v=parseFloat(e.target.value);if(v>=0){S.settings.ccFee=v;save();toast(t('saved'))}};
+  const SB=S.settings.subs||[],need=r2(SB.reduce((a,x)=>a+(+x.a||0)+(+x.f||0),0)+(+S.settings.ccFee||0));
+  $('#subCard').innerHTML=`<h2>${t('subsT')}</h2><p class="muted" style="font-size:12.5px;margin:-4px 0 8px">${t('subsHint')}</p>
+   <div class="subh"><span>${t('subN')}</span><span>${t('subA')}</span><span>${t('subF')}</span><span></span></div>
+   ${SB.map((x,i)=>`<div class="subr"><input data-sb="${i}" data-k="n" value="${esc(x.n||'')}"><input data-sb="${i}" data-k="a" type="text" inputmode="decimal" value="${+x.a}"><input data-sb="${i}" data-k="f" type="text" inputmode="decimal" value="${+x.f}"><button class="x" data-sbdel="${i}">×</button></div>`).join('')}
+   <button class="btn ghost" style="width:100%;margin-top:8px" id="sbAdd">+ ${t('subAdd')}</button>
+   <div style="margin-top:10px;display:flex;justify-content:space-between"><b>${t('subNeed')}</b><b><bdi>${fEx(need)}</bdi></b></div>`;
+  $('#subCard').onchange=e=>{const el=e.target.closest('[data-sb]');if(!el)return;const x=S.settings.subs[+el.dataset.sb];if(!x)return;
+    if(el.dataset.k==='n')x.n=el.value.trim();else{const v=parseFloat(el.value);if(!(v>=0))return;x[el.dataset.k]=v}save();renderSettings();toast(t('saved'))};
+  $('#subCard').onclick=e=>{const d=e.target.closest('[data-sbdel]');if(d){S.settings.subs.splice(+d.dataset.sbdel,1);save();renderSettings();return}
+    if(e.target.id==='sbAdd'){S.settings.subs.push({n:'',a:0,f:0});save();renderSettings()}};
   const P={};Object.entries(S.places||{}).forEach(([k,v])=>{const g=v.name+'|'+v.cat;(P[g]=P[g]||{v,ks:[]}).ks.push(k)});const PL=Object.values(P);
   $('#placeCard').innerHTML=`<h2>${t('placesT')}</h2>`+(PL.length?PL.map(o=>`<div class="it"><span class="g">${esc(o.v.name)}</span><span class="muted">${esc(nm(cat(o.v.cat)&&cat(o.v.cat).name))}</span><button class="x" data-pldel="${esc(o.ks.join('|'))}">×</button></div>`).join(''):`<p class="muted">${t('noPlaces')}</p>`);
   $('#placeCard').onclick=e=>{const d=e.target.closest('[data-pldel]');if(d){d.dataset.pldel.split('|').forEach(k=>delete S.places[k]);save();render()}}}
 document.addEventListener('focusin',e=>{const el=e.target;if(el.matches&&el.matches('input[inputmode=decimal]'))setTimeout(()=>{try{el.setSelectionRange(0,el.value.length)}catch(_){}},30)});
 document.addEventListener('input',e=>{const el=e.target;if(!(el.matches&&el.matches('input[inputmode=decimal]')))return;const v=el.value,n=v.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫,]/g,'.').replace(/[^0-9.\-]/g,'');if(n!==v)el.value=n},true);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pullInbox(false)});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(S.v10){const n=S.tx.length;ccMonthly();if(S.tx.length!==n)render()}pullInbox(false)}});
 
 /* nav */
 function open(s){$(s).classList.add('open');document.body.classList.add('lock');$(s).querySelector('.modal').scrollTop=0}
@@ -1291,7 +1330,7 @@ document.addEventListener('click',e=>{
   if(e.target.matches('[data-close]')||e.target.classList.contains('modal-bg'))return close();
   const a=e.target.closest('[data-act]');if(a){const k=a.dataset.act;if(k==='mvnext'){const g=a.dataset.g,id=a.dataset.id;const xs=S.tx.filter(y=>g?y.group===g:y.id===id);if(!xs.length)return;const to=addM(xs[0].month,1);
     xs.forEach(y=>y.month=to);save();vm=to;render();toast(t('movedOk').replace('{m}',mName(to)));return}
-  if(k==='ret'){openRet(a.dataset.id);return}if(k==='inbox'){openInbox();return}if(k==='golink'){openGo();return}if(k==='refresh'){getRate(false);getGold(true);return}if(k==='rate'){openRate();return}if(k==='loan'){openTx('loan');return}if(k==='spend')openTx('out');else if(k==='bal')openBal();else if(k==='move')openTx('move');else if(k==='deposit')openDep();else openGold();return}
+  if(k==='ret'){openRet(a.dataset.id);return}if(k==='inbox'){openInbox();return}if(k==='golink'){openGo();return}if(k==='ccgap'){recGap();return}if(k==='refresh'){getRate(false);getGold(true);return}if(k==='rate'){openRate();return}if(k==='loan'){openTx('loan');return}if(k==='spend')openTx('out');else if(k==='bal')openBal();else if(k==='move')openTx('move');else if(k==='deposit')openDep();else openGold();return}
   const sr=e.target.closest('[data-tx]');if(sr){const x=S.tx.find(y=>y.id===sr.dataset.tx);if(x)x.kind==='gold'?openGold(x):openTx(x.kind,x);return}
   const r=e.target.closest('.tx');if(r){const x=S.tx.find(y=>y.id===r.dataset.id);if(x)x.kind==='gold'?openGold(x):openTx(x.kind,x);return}
   const tg=e.target.closest('[data-tg]');if(tg){openPk=openPk===tg.dataset.tg?null:tg.dataset.tg;renderHome();return}
@@ -1308,6 +1347,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 let tt;function toast(m){const x=$('#toast');x.textContent=m;x.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>x.classList.remove('on'),2200)}
 
 if(S.setupDone)migrate10();
+if(S.setupDone&&S.v10)ccMonthly();
 if(S.setupDone&&S.oldVer!==2){if(S.tx.some(x=>x.old))reimportOld();S.oldVer=2;save()}
 if(!S.pockets.some(p=>'sav' in p)&&pk('save'))pk('save').sav=true;
 if(!S.settings.rateAuto&&S.settings.rate===50){S.settings.rateAuto=true;S.settings.rateAt=0}
