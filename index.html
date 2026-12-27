@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Es-Salary">
+<title>Es-Salary · تجربة</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"SF Pro Display","Segoe UI",Tahoma,sans-serif;background:#f4f6f8;color:#111418;min-height:100vh}
+.top{background:linear-gradient(180deg,#3d7e93 0%,#6aa3b3 60%,#f4f6f8 100%);color:#fff;text-align:center;padding:60px 18px 40px}
+.top h1{font-size:30px;font-weight:800}.top p{opacity:.9;margin-top:6px;font-size:14px}
+.wrap{padding:0 16px 40px;max-width:520px;margin:0 auto}
+.c{background:#fff;border-radius:20px;padding:16px;box-shadow:0 2px 10px #0000000d;margin-bottom:12px}
+label{display:block;font-size:13px;color:#6b7480;font-weight:600;margin-bottom:6px}
+input{width:100%;font-size:16px;padding:12px 14px;border-radius:14px;border:1.5px solid #e3e7eb;background:#f4f6f8;direction:ltr}
+button{width:100%;margin-top:10px;font-size:16px;font-weight:700;padding:13px;border:0;border-radius:14px;background:#3d7e93;color:#fff}
+.ok{color:#16a34a;font-weight:800}.bad{color:#e5484d;font-weight:800}
+.msg{background:#f4f6f8;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:13px;line-height:1.6}
+.msg small{display:block;color:#7a838d;margin-top:3px}
+</style>
+</head>
+<body>
+<div class="top"><h1>Es-Salary</h1><p>صفحة تجربة · GitHub ↔ الشيت</p></div>
+<div class="wrap">
+  <div class="c">
+    <label>كلمة السر بتاعة الشيت (بتتحفظ على الموبايل ده بس)</label>
+    <input id="k" type="password" autocomplete="off">
+    <button id="go">جرّب أسحب الرسايل</button>
+    <div style="font-size:12px;color:#7a838d;margin-top:8px">التجربة دي بتقرا الرسايل بس، وما بتعلّمش عليها "اتسحبت".</div>
+  </div>
+  <div class="c" id="out" style="display:none"></div>
+</div>
+<script>
+const URL_ = 'https://script.google.com/macros/s/AKfycbyGh5sFFaIDCbZbYEgp9cgL-xGQcnxYeMzEBvDd40_spzpkd_rphs_W7sn6aTIcquQn/exec';
+const $ = s => document.querySelector(s);
+try { $('#k').value = localStorage.getItem('es_key') || ''; } catch (e) {}
+$('#go').onclick = async () => {
+  const k = $('#k').value.trim(), out = $('#out');
+  out.style.display = 'block';
+  if (!k) { out.innerHTML = '<span class="bad">اكتب كلمة السر الأول</span>'; return; }
+  try { localStorage.setItem('es_key', k); } catch (e) {}
+  out.textContent = 'بيسحب...';
+  try {
+    const r = await fetch(URL_ + '?key=' + encodeURIComponent(k));
+    const d = await r.json();
+    if (!d.ok) { out.innerHTML = '<span class="bad">كلمة السر مش مطابقة</span>'; return; }
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    out.innerHTML = '<span class="ok">✓ شغال · لقيت ' + d.items.length + ' رسالة مستنية</span>' +
+      d.items.map(m => '<div class="msg">' + esc(m.text) + '<small>' + new Date(m.at).toLocaleString('ar-EG') + '</small></div>').join('');
+  } catch (e) {
+    out.innerHTML = '<span class="bad">ما قدرتش أوصل للشيت: ' + String(e.message || e) + '</span>';
+  }
+};
+</script>
+</body>
+</html>
