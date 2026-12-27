@@ -627,7 +627,9 @@ function applyLang(){
 function applyTheme(){const th=S.theme||'';if(th)document.documentElement.dataset.theme=th;else document.documentElement.removeAttribute('data-theme');
   const dark=th?th==='dark':matchMedia('(prefers-color-scheme: dark)').matches;$('#themeB').textContent=dark?'☀':'☾';
   $('meta[name=theme-color]').setAttribute('content',dark?'#0e1513':'#f4f6f5')}
-function render(){applyTheme();applyLang();$('#mLabel').textContent=mName(vm);renderHome();renderList();renderMonths();renderSettings()}
+let setPend=false;const setBusy=()=>{const a=document.activeElement;return !!(a&&a.matches&&a.matches('input,select,textarea')&&a.closest('#pkSet,#subCard,#bankCard,#catSet'))};
+function render(){applyTheme();applyLang();$('#mLabel').textContent=mName(vm);renderHome();renderList();renderMonths();if(setBusy())setPend=true;else{setPend=false;renderSettings()}}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(setPend&&!setBusy()){setPend=false;renderSettings()}},50));
 
 function renderHome(){
   const gE=goldValE(),gv=gE/R(),ar=S.lang==='ar'?' ← ':' → ';
@@ -1069,6 +1071,8 @@ $('#pkSet').onchange=e=>{const d=e.target.dataset;
   if(d.pname){const p=pk(d.pname),v=e.target.value.trim();if(v){if(typeof p.name==='object')p.name[S.lang]=v;else p.name=v}}
   if(d.popen){const q=pk(d.popen);q.opening=Math.round(((+q.opening||0)+(parseFloat(e.target.value)||0)-bal(q.id))*100)/100}
   if(d.pcolor)pk(d.pcolor).color=e.target.value;if(d.pcur)pk(d.pcur).cur=e.target.value;if(d.psav)pk(d.psav).sav=e.target.checked;save();render()};
+$('#pkSet').addEventListener('input',e=>{const d=e.target.dataset;if(!d.popen)return;const v=parseFloat(e.target.value);if(isNaN(v))return;
+  const q=pk(d.popen);q.opening=Math.round(((+q.opening||0)+v-bal(q.id))*100)/100;save();render()});
 $('#pkSet').onclick=e=>{const id=e.target.dataset.pdel;if(!id)return;if(S.tx.some(x=>x.pocket===id||x.to===id))return toast(t('cantDel'));
   if(!confirm(t('confirmDel')))return;S.pockets=S.pockets.filter(p=>p.id!==id);save();render()};
 $('#addPk').onclick=()=>{const n=$('#newPk').value.trim();if(!n)return;S.pockets.push({id:uid(),name:n,cur:$('#newPkCur').value,color:PALETTE[(S.pockets.length+3)%PALETTE.length],opening:0});$('#newPk').value='';save();render()};
