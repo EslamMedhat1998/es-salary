@@ -227,6 +227,7 @@ header.top h1{font-size:24px;font-weight:800}
 .pk .nm{font-weight:700;font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
 .pk .ic2{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:12.5px;flex:none;background:color-mix(in srgb,var(--c) 15%,var(--card));color:var(--c)}
 .pk .hv{font-size:21px;font-weight:800;margin-top:8px;line-height:1.25;color:var(--ink)}
+.pk .ha{font-size:12px;color:var(--muted);font-weight:600;margin-top:1px}
 .pk .hs{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.5}
 .pk .hbar{height:5px;border-radius:5px;background:var(--line);margin-top:7px;overflow:hidden}.pk .hbar i{display:block;height:100%;border-radius:5px;background:var(--c)}
 .pk .bd{display:none;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
@@ -326,14 +327,14 @@ header.top h1{font-size:24px;font-weight:800}
     </div>
     <div class="card">
       <h2 data-t="rate"></h2>
-      <div class="row2"><label class="f"><span data-t="rateLbl"></span><input id="rateIn" type="number" step="0.01" inputmode="decimal"></label>
+      <div class="row2"><label class="f"><span data-t="rateLbl"></span><input id="rateIn" type="text" inputmode="decimal" step="0.01"></label>
         <label class="f"><span data-t="mode"></span><select id="rateMode"></select></label></div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="muted" id="rateAt"></span><button class="btn ghost sm" id="rateRef" data-t="refresh"></button></div>
     </div>
     <div class="card">
       <h2 data-t="goldPrice"></h2>
       <label class="f"><span data-t="goldK"></span><select id="goldK"><option value="24">24</option><option value="21">21</option><option value="18">18</option></select></label>
-      <div class="row2"><label class="f"><span id="goldLblT"></span><input id="goldIn" type="number" step="0.01" inputmode="decimal"></label>
+      <div class="row2"><label class="f"><span id="goldLblT"></span><input id="goldIn" type="text" inputmode="decimal" step="0.01"></label>
         <label class="f"><span data-t="mode"></span><select id="goldMode"></select></label></div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="muted" id="goldAt"></span><button class="btn ghost sm" id="goldRef" data-t="refresh"></button></div>
       <p class="muted" style="margin-top:8px" data-t="goldNote"></p>
@@ -369,8 +370,8 @@ header.top h1{font-size:24px;font-weight:800}
 <div class="modal-bg" id="mTx"><div class="modal">
   <div class="seg" id="tKind"><button data-v="out" data-t="spend"></button><button data-v="in" data-t="deposit"></button><button data-v="move" data-t="move"></button><button data-v="loan" data-t="loan"></button></div>
   <div id="tPersonW"><div class="lbl" data-t="lentTo"></div><input id="tPerson" style="margin-bottom:10px"></div>
-  <div class="row2"><input class="amount-in" id="tAmt" type="number" inputmode="decimal" step="0.01" placeholder="0"><select id="tCur"></select></div>
-  <label class="f" id="tRateW"><span data-t="txRate"></span><input id="tRate" type="number" step="0.0001" inputmode="decimal"></label>
+  <div class="row2"><input class="amount-in" id="tAmt" type="text" inputmode="decimal" step="0.01" placeholder="0"><select id="tCur"></select></div>
+  <label class="f" id="tRateW"><span data-t="txRate"></span><input id="tRate" type="text" inputmode="decimal" step="0.0001"></label>
   <div class="hint" id="tHint"></div>
   <button class="btn ghost" id="tSplitB" style="width:100%;margin-bottom:8px;display:none"></button>
   <p class="muted" id="tOldNote" data-t="oldEdit" style="display:none;background:var(--brand-soft);border-radius:10px;padding:8px 10px;margin-bottom:8px"></p>
@@ -401,9 +402,9 @@ header.top h1{font-size:24px;font-weight:800}
 <div class="modal-bg" id="mGold"><div class="modal">
   <h3 data-t="goldTitle"></h3>
   <div class="seg" id="gSide"><button data-v="buy" data-t="buy"></button><button data-v="sell" data-t="sell"></button></div>
-  <div class="row2b"><label class="f"><span data-t="grams"></span><input id="gGrams" type="number" step="0.01" inputmode="decimal"></label><label class="f"><span data-t="karat"></span><select id="gKarat"><option>24</option><option>21</option><option>18</option></select></label></div>
+  <div class="row2b"><label class="f"><span data-t="grams"></span><input id="gGrams" type="text" inputmode="decimal" step="0.01"></label><label class="f"><span data-t="karat"></span><select id="gKarat"><option>24</option><option>21</option><option>18</option></select></label></div>
   <div class="hint" id="gHint"></div>
-  <div class="row2"><label class="f"><span data-t="pricePaid"></span><input id="gPrice" type="number" step="0.01" inputmode="decimal"></label><label class="f"><span data-t="currency"></span><select id="gCur"></select></label></div>
+  <div class="row2"><label class="f"><span data-t="pricePaid"></span><input id="gPrice" type="text" inputmode="decimal" step="0.01"></label><label class="f"><span data-t="currency"></span><select id="gCur"></select></label></div>
   <label class="f"><span id="gPocketL"></span><select id="gPocket"></select></label>
   <div class="row2b"><label class="f"><span data-t="inMonth"></span><select id="gMonth"></select></label><label class="f"><span data-t="date"></span><input type="date" id="gDate"></label></div>
   <label class="f"><span data-t="note"></span><input id="gNote"></label>
@@ -414,9 +415,9 @@ header.top h1{font-size:24px;font-weight:800}
   <h3 data-t="setupTitle"></h3>
   <p class="muted" style="margin-bottom:10px" data-t="setupHint"></p>
   <div id="suRows"></div>
-  <div class="row2b" style="margin-top:10px"><label class="f"><span data-t="goldHave"></span><input id="suGold" type="number" step="0.01" inputmode="decimal" placeholder="0"></label><label class="f"><span data-t="karat"></span><select id="suKarat"><option>24</option><option>21</option><option>18</option></select></label></div>
-  <label class="f"><span data-t="goldPaid"></span><input id="suGoldP" type="number" step="1" inputmode="decimal" placeholder="0"></label>
-  <label class="f"><span data-t="rateLbl"></span><input id="suRate" type="number" step="0.01" inputmode="decimal"></label>
+  <div class="row2b" style="margin-top:10px"><label class="f"><span data-t="goldHave"></span><input id="suGold" type="text" inputmode="decimal" step="0.01" placeholder="0"></label><label class="f"><span data-t="karat"></span><select id="suKarat"><option>24</option><option>21</option><option>18</option></select></label></div>
+  <label class="f"><span data-t="goldPaid"></span><input id="suGoldP" type="text" inputmode="decimal" step="1" placeholder="0"></label>
+  <label class="f"><span data-t="rateLbl"></span><input id="suRate" type="text" inputmode="decimal" step="0.01"></label>
   <label id="suOldW" style="display:none;gap:8px;align-items:flex-start;background:var(--brand-soft);border-radius:12px;padding:10px 12px;font-size:14px;cursor:pointer"><input type="checkbox" id="suOld" checked style="width:auto;margin-top:4px"><span id="suOldT"></span></label>
   <button class="btn ghost" id="suRestore" style="width:100%;margin-top:6px" data-t="restore"></button>
   <div class="actions"><button class="btn" id="suSave" data-t="start"></button></div>
@@ -431,7 +432,7 @@ header.top h1{font-size:24px;font-weight:800}
 </div></div>
 <div class="modal-bg" id="mRate"><div class="modal">
   <h3 data-t="rate"></h3>
-  <label class="f"><span data-t="rateLbl"></span><input class="amount-in" id="rIn" type="number" step="0.01" inputmode="decimal"></label>
+  <label class="f"><span data-t="rateLbl"></span><input class="amount-in" id="rIn" type="text" inputmode="decimal" step="0.01"></label>
   <p class="muted" id="rInfo" style="margin-bottom:10px"></p>
   <button class="btn ghost" id="rNet" style="width:100%;margin-bottom:8px"></button>
   <p class="muted" data-t="rateHow"></p>
@@ -440,7 +441,7 @@ header.top h1{font-size:24px;font-weight:800}
 <div class="modal-bg" id="mRet"><div class="modal">
   <h3 data-t="retTitle"></h3>
   <p id="retInfo" style="margin-bottom:10px"></p>
-  <label class="f"><span data-t="retHow"></span><div style="display:flex;gap:8px;align-items:center"><input class="amount-in" id="retAmt" type="number" step="0.01" inputmode="decimal"><b id="retCur"></b></div></label>
+  <label class="f"><span data-t="retHow"></span><div style="display:flex;gap:8px;align-items:center"><input class="amount-in" id="retAmt" type="text" inputmode="decimal" step="0.01"><b id="retCur"></b></div></label>
   <div class="actions"><button class="btn" id="retSave" data-t="save"></button><button class="btn ghost" data-close data-t="cancel"></button></div>
 </div></div>
 <div class="modal-bg" id="mSplit"><div class="modal">
@@ -467,9 +468,9 @@ header.top h1{font-size:24px;font-weight:800}
   <label class="f"><span data-t="fromLbl"></span><input id="goFrom" type="date"></label>
   <p class="muted" style="margin:-4px 0 12px" data-t="fromHint"></p>
   <div class="lbl" data-t="nowBal"></div>
-  <label class="f"><span>CIB EGP (<span data-t="egp"></span>)</span><input id="goCib" type="number" step="0.01" inputmode="decimal"></label>
-  <label class="f"><span data-t="cashNow"></span><input id="goCash" type="number" step="0.01" inputmode="decimal"></label>
-  <div class="row2b"><label class="f"><span data-t="ccAvail"></span><input id="goCcA" type="number" step="0.01" inputmode="decimal"></label><label class="f"><span data-t="ccLimit"></span><input id="goCcL" type="number" step="1" inputmode="decimal"></label></div>
+  <label class="f"><span>CIB EGP (<span data-t="egp"></span>)</span><input id="goCib" type="text" inputmode="decimal" step="0.01"></label>
+  <label class="f"><span data-t="cashNow"></span><input id="goCash" type="text" inputmode="decimal" step="0.01"></label>
+  <div class="row2b"><label class="f"><span data-t="ccAvail"></span><input id="goCcA" type="text" inputmode="decimal" step="0.01"></label><label class="f"><span data-t="ccLimit"></span><input id="goCcL" type="text" inputmode="decimal" step="1"></label></div>
   <p class="muted" id="goCcInfo"></p>
 </div></div>
 <div class="toast" id="toast"></div>
@@ -530,7 +531,7 @@ cantDel:'It has transactions and can’t be deleted',rateOk:'Dollar rate updated
 openingGold:'Opening balance',balAfter:'Balance after',kOut:'Spend',kIn:'Deposit',kMove:'Transfer',kGold:'Gold',ops:'transactions',egp:'EGP',
 noData:'No data for this month',oldBtn:'Import old version history',oldFound:'Found {n} transactions from the old version ({a} → {b}). Add them to your history so past months show up. Pocket balances stay exactly as you entered them above.',oldNone:'No old data in this browser',oldDone:'Added {n} old transactions',oldTag:'old',splitDep:'Split this deposit across pockets',splitLeft:'Left to split',splitTotal:'Full amount',splitMust:'The pockets must add up to the full amount',splitOldNote:'This is an old record: splitting fixes the history and summary only; pocket balances stay as they are.',moveNext:'Move to',movedOk:'Moved to {m}',putIn:'put in',tookOut:'took out',tapToMove:'(tap a deposit to change its month)',autoNew:'Automatic — newest first',tookFromIt:'took',fromSav:'From which savings?',oldSav:'Older savings',savOf:'Savings',savSplit:'Savings split',noLots:'No balance left; the pocket will go negative.',loan:'Loan',lentTo:'Lent to?',lentFrom:'Money comes from',goesTo:'Goes to',auto2:'automatic',loanNote:'A loan is not spending — the money is still yours.',needPerson:'Enter the person’s name',openLoans:'Open loans',returned:'Returned',retTitle:'Loan returned',retHow:'Amount returned (type it if only part)',retTo:'Goes back to',stillOut:'open',doneRet:'returned ✓',remainL:'left',fromSal:'From which salary?',autoOld:'Automatic — oldest first',salOf:'Salary',oldBal:'Old balance',fromSalOf:'From salary',salMonth:'Salary of month',sumMonth:'Counts in summary of',depAutoNote:'By default a salary counts in the next month’s summary (when you spend it). You can change it.',addedIn:'Added in',withdrewIn:'Taken out in',totalNow:'Total',movedTo:'Moved to',loanTo:'Loan to',more:'more',sumOf:'Summary of',monthIn:'Income',monthOut:'Spent',savedM:'Saved',tookFrom:'What I took, and from which pocket',fromPk:'From',noneFrom:'Nothing taken',moves:'Transfers between pockets',loansM:'Loans',inDetail:'Income',splitTo:'Split',txRate:'Dollar rate for this transaction (change it if you converted at a different rate)',oldEdit:'This is an old record. Changing its pocket or amount, or deleting it, only updates the history. Pocket balances stay as they are.',gramK:'{k}K gram',goldK:'Which karat price will you enter?',goldLblK:'{k}K gram price in EGP',cibOpen:'Open CIB bank rates',cibHint:'Opens the CIB rates page. Copy the dollar rate (the buy rate if you convert dollars to pounds), come back, type it above and tap Save.',look:'Appearance',theme:'Theme',thAuto:'Automatic (like the device)',thLight:'Light',thDark:'Dark',editRate:'Tap to edit the rate',useNet:'Get the rate online (automatic)',rateHow:'If you type a rate and save, the app keeps your rate and won’t change it until you tap “Get the rate online”.',refreshShort:'Refresh',savAll:'Total savings',usdHeld:'Dollars I hold (like a bank balance)',egpHeld:'EGP',yourUsd:'Your dollars',was2:'were',now2:'now',lastUpd:'Last update',gram21:'21K gram',savTotal:'Total savings',savShort:'savings',cashAll:'Cash (all pockets)',was:'was',now:'now',dollar:'Dollar',fxTitle:'Dollar movement',fxSince:'since',fxYest:'Yesterday',fxWeek:'1 week ago',fxMonth:'Start of month',fxMonth30:'1 month ago',fxEffect:'on the dollars you hold',fxNoHist:'Collecting rate history. Changes show from tomorrow.',atRate:'at',balTitle:'Edit current balances',balHint:'Enter what you actually have in each pocket now. Transactions stay as they are.',oldSays:'The old version said your total was:',zeroBanner:'All your balances are zero. Enter what you have in each pocket now.',fixNow:'Enter now',goldPaid:'Total paid for this gold? (EGP, optional)',boughtFor:'Bought for',nowWorth:'Worth now',profit:'Profit',loss:'Loss',noCost:'Add the purchase price to see profit or loss',buyPrice:'Bought for? (total)',sellPrice:'Sold for? (total)',over:'⚠ goes negative',equiv:'≈',gramsShort:'g',worth:'worth',langOther:'ع',confirmDel:'Delete this?'}};
 
-Object.assign(T.ar,{place:'المكان (اختياري)',allTx:'كل حركاته',leftOf:'فاضل {l} من الـ {p} بتوع {m}',putIn2:'حطيت',tookOut2:'خدت منه',leftIn:'فاضل منه',leftPct:'فاضل {p}% من تحويش {m}',
+Object.assign(T.ar,{inL:'جالك',outL:'طلع',acctHint:'غالباً سداد كريدت: رسالة "تم سداد" بتوصل بعدها بدقيقة وبتتربط لوحدها',place:'المكان (اختياري)',allTx:'كل حركاته',leftOf:'فاضل {l} من الـ {p} بتوع {m}',putIn2:'حطيت',tookOut2:'خدت منه',leftIn:'فاضل منه',leftPct:'فاضل {p}% من تحويش {m}',
  owe:'عليك',prepaid:'زيادة',limitL:'الليميت',availL:'المتاح',availMsg:'المتاح من آخر رسالة',matchBank:'مطابق لرصيد البنك',bankSays:'البنك',appSays:'الأبليكيشن',noOpenLoans:'مفيش سلف مفتوحة',openLoansN:'سلف مفتوحة',inHand:'في إيدك',
  toCib:'هيروحوا جنيه في CIB EGP',pullNow:'اسحب الرسايل',close2:'رجوع',bankOps:'عمليات البنك',needAns:'محتاجة إجابة',readyL:'اتسجلت لوحدها',skipL:'اتشالت لوحدها',confirmAll:'أكّد الكل',confirm:'تأكيد',
  askBan:'محتاجة إجابة',askBanS:'{a} محتاجة إجابة · {r} جاهزين',linkBan:'اربط رسايل البنك',linkBanS:'علشان المصاريف تتسجل لوحدها',
@@ -545,7 +546,7 @@ Object.assign(T.ar,{place:'المكان (اختياري)',allTx:'كل حركات
  goTitle:'ربط رسايل البنك',goHint:'كلمة السر بتتحفظ على الموبايل ده بس. الرسايل اللي قبل التاريخ ده هتتجاهل، لأنك مسجلها بإيدك.',keyLbl:'كلمة السر بتاعة الشيت',fromLbl:'خد الرسايل من تاريخ',fromHint:'الرسايل الأقدم من كده مش هتتسجل.',
  nowBal:'أرصدتك دلوقتي',cashNow:'الكاش اللي معاك (ج.م)',ccAvail:'المتاح في الكريدت',ccLimit:'الليميت',placesT:'الأماكن اللي متسجلة',noPlaces:'لسه مفيش أماكن',spentWhere:'صرفت فين',spentWhat:'صرفت في إيه',inEgp:'منها {e} بالجنيه',times:'مرة',
  fromRestore:'أو رجّع نسخة احتياطية'});
-Object.assign(T.en,{place:'Place (optional)',allTx:'All its transactions',leftOf:'{l} left of {p} from {m}',putIn2:'Put in',tookOut2:'Took out',leftIn:'Left',leftPct:'{p}% left of {m} savings',
+Object.assign(T.en,{inL:'in',outL:'out',acctHint:'Probably a card payment: the confirmation SMS usually follows within a minute and links itself',place:'Place (optional)',allTx:'All its transactions',leftOf:'{l} left of {p} from {m}',putIn2:'Put in',tookOut2:'Took out',leftIn:'Left',leftPct:'{p}% left of {m} savings',
  owe:'You owe',prepaid:'Prepaid',limitL:'Limit',availL:'Available',availMsg:'Available (last SMS)',matchBank:'Matches the bank',bankSays:'Bank',appSays:'App',noOpenLoans:'No open loans',openLoansN:'open loans',inHand:'in hand',
  toCib:'Goes as EGP to CIB EGP',pullNow:'Get messages',close2:'Back',bankOps:'Bank transactions',needAns:'Needs an answer',readyL:'Recorded automatically',skipL:'Removed automatically',confirmAll:'Confirm all',confirm:'Confirm',
  askBan:'Needs an answer',askBanS:'{a} need an answer · {r} ready',linkBan:'Link bank messages',linkBanS:'so spending records itself',
@@ -640,10 +641,10 @@ function renderHome(){
      <div class="chips2">${usdPk.map(p=>`<span>${esc(nm(p.name))} <bdi>${fU(bal(p.id))}</bdi></span>`).join('')}</div></div>`:''}
    ${egpPk.length?`<div class="box"><div class="row"><span class="l">${t('egpHeld')} (${esc(egpPk.map(p=>nm(p.name)).join('، '))})</span><span class="mid" style="font-size:18px"><bdi>${fE(egp)}</bdi></span></div></div>`:''}
    <div class="box" data-act="rate" style="cursor:pointer;font-size:13.5px;position:relative"><button data-act="refresh" style="float:inline-end;border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:8px;padding:3px 10px;font-weight:700;cursor:pointer">↻ ${t('refreshShort')}</button>${rateLine}${usdLine}${tm?`<br><span class="sm">${t('lastUpd')} <bdi>${tm}</bdi> · ${S.settings.rateAuto?t('auto'):t('manual')}</span>`:''}<br><span class="sm" style="text-decoration:underline">✎ ${t('editRate')}</span></div>`;
-  const mline=pid=>{const ms=monthStats(vm,pid);return `${esc(mShort(vm))}: ${ms.inn||ms.out?'':'—'}${ms.inn?`<span class="pos"><bdi>+${fP(pid,ms.inn)}</bdi></span> `:''}${ms.out?`<span class="neg"><bdi>−${fP(pid,ms.out)}</bdi></span>`:''}`};
+  const mline=pid=>{const ms=monthStats(vm,pid);return `${esc(mShort(vm))}: ${ms.inn||ms.out?'':'—'}${ms.inn?`${t('inL')} <span class="pos"><bdi>+${fP(pid,ms.inn)}</bdi></span>`:''}${ms.inn&&ms.out?' · ':''}${ms.out?`${t('outL')} <span class="neg"><bdi>−${fP(pid,ms.out)}</bdi></span>`:''}`};
   const letter=p=>{const n=nm(p.name).replace(/^CIB\s*/,'');return p.id==='cib'?'E':p.credit?'C':p.id==='cash'?'$':(n.replace(/^ال/,'').trim()[0]||'•')};
-  const tile=(p,head,sub,inner,extraCls,barPct)=>`<div class="pk ${extraCls||''} ${openPk===p.id?'open':''}" style="--c:${p.color}"><div class="tgh" data-tg="${p.id}"><div class="hd"><span class="nm">${esc(p.label||nm(p.name))}</span><span style="display:flex;align-items:center;gap:6px"><span class="chev">${openPk===p.id?'▴':'▾'}</span><span class="ic2">${esc(p.letter||letter(p))}</span></span></div>
-    <div class="hv"><bdi>${head}</bdi></div><div class="hs">${sub}</div>${barPct!=null?`<div class="hbar"><i style="width:${Math.max(0,Math.min(100,barPct))}%"></i></div>`:''}</div>
+  const tile=(p,head,sub,inner,extraCls,barPct,alt)=>`<div class="pk ${extraCls||''} ${openPk===p.id?'open':''}" style="--c:${p.color}"><div class="tgh" data-tg="${p.id}"><div class="hd"><span class="nm">${esc(p.label||nm(p.name))}</span><span style="display:flex;align-items:center;gap:6px"><span class="chev">${openPk===p.id?'▴':'▾'}</span><span class="ic2">${esc(p.letter||letter(p))}</span></span></div>
+    <div class="hv"><bdi>${head}</bdi></div>${alt?`<div class="ha"><bdi>${alt}</bdi></div>`:''}<div class="hs">${sub}</div>${barPct!=null?`<div class="hbar"><i style="width:${Math.max(0,Math.min(100,barPct))}%"></i></div>`:''}</div>
     <div class="bd">${inner}${p.id!=='__gold'?`<button class="lnk" data-pkl="${p.id}">${t('allTx')} ‹</button>`:''}</div></div>`;
   const h=S.pockets.map(p=>{const b=bal(p.id),ms=monthStats(vm,p.id);
     if(p.sav){let put=0;const outs=[];
@@ -668,10 +669,9 @@ function renderHome(){
       ${isE(p.id)||!put?'':wasNow2(put)}${mini}
       ${outs.length?`<div class="lots"><span>${t('withdrewIn')} ${esc(mShort(vm))}:</span>${outs.slice(0,3).map(o=>`<div class="wd"><span style="color:var(--ink)">${esc(o.l)}</span><bdi class="${o.v>0?'neg':'pos'}">${o.v>0?'−':'+'}${fP(p.id,Math.abs(o.v))}</bdi></div>`).join('')}${outs.length>3?`<span>+ ${outs.length-3} ${t('more')}</span>`:''}</div>`:''}
       ${(()=>{const ks2=order.filter(k=>lots[k]>0.004||tk2[k]);return ks2.length>1||ks2.some(k=>tk2[k])?`<div class="lots"><span>${t('savSplit')}:</span>${ks2.map(k=>`<div><span>${esc(lotLabel(k,p.id))}${tk2[k]&&k!=='open'?` <small style="color:var(--exp)">(${t('tookFromIt')} <bdi>${fP(p.id,tk2[k])}</bdi>)</small>`:''}</span><b><bdi>${fP(p.id,Math.max(lots[k],0))}</bdi></b></div>`).join('')}</div>`:''})()}
-      <div class="lots"><div><span>${t('totalNow')}</span><b><bdi>${fP(p.id,b)}</bdi></b></div><div><span></span><span><bdi>${fAlt(p.id,b)}</bdi></span></div></div>
-      ${isE(p.id)?'':wasNow2(b)}`;
+      ${isE(p.id)||!wasNow2(b)?'':`<div class="s" style="margin-top:6px">${t('totalNow')}</div>`+wasNow2(b)}`;
       const sub=put>0?t('leftOf').replace('{l}','<b>'+fP(p.id,left)+'</b>').replace('{p}',fP(p.id,put)).replace('{m}',esc(mShort(pm))):mline(p.id);
-      return tile(p,fP(p.id,b),sub+'<br><bdi>'+fAlt(p.id,b)+'</bdi>',inner,'',put>0?pct:null)}
+      return tile(p,fP(p.id,b),sub,inner,'',put>0?pct:null,fAlt(p.id,b))}
     let extra='',sub=mline(p.id),head=fP(p.id,b),bar=null;
     if(p.id===SAL){const {lots,order}=salLots();const ks=order.filter(k=>lots[k]>0.004);if(ks.length>1||(ks.length===1&&ks[0]!=='open'))extra=`<div class="lots">${ks.map(k=>`<div><span>${esc(lotLabel(k))}</span><b><bdi>${fP(p.id,lots[k])}</bdi></b></div>`).join('')}</div>`}
     if(p.id===lentPk()){const ol=openLoansL();sub=ol.length?ol.length+' '+t('openLoansN'):t('noOpenLoans');if(ol.length)extra=`<div class="lots"><span>${t('openLoans')}:</span>${ol.map(l=>`<div class="loanrow"><span style="color:var(--ink)"><b>${esc(l.person||'')}</b> <small style="color:var(--muted)">· ${esc(pn(l.pocket))}</small></span><bdi class="neg">${l.cur==='EGP'?fEx(loanLeft(l)):fU(loanLeft(l))}</bdi><button class="retb" data-act="ret" data-id="${l.id}">✓ ${t('returned')}</button></div>`).join('')}</div>`}
@@ -681,9 +681,8 @@ function renderHome(){
     if(p.credit){const L=+(S.settings.ccLimit||16600),av=L+b;head=b<-0.004?t('owe')+' '+fEx(-b):'+'+fEx(Math.max(b,0));sub=(b<-0.004?'':t('prepaid')+' · ')+t('availL')+' '+fEx(av);bar=b<-0.004&&L?-b/L*100:null;
       const bk=S.bank&&S.bank.cc;extra=`<div class="lots"><div><span>${t('limitL')}</span><b><bdi>${fEx(L)}</bdi></b></div><div><span>${t('availL')}</span><b><bdi>${fEx(av)}</bdi></b></div>${bk?`<div><span>${t('availMsg')} (${esc(bk.d||'')})</span><b class="${Math.abs(bk.v-av)<1?'pos':'neg'}"><bdi>${fEx(bk.v)}</bdi></b></div>`:''}</div>`}
     if(p.id==='cash')sub=mline(p.id);
-    const inner=p.credit?`${extra}<div class="m"><span class="s">${mline(p.id)}</span></div>`:`<div class="v"><bdi>${fP(p.id,b)}</bdi> <span class="v2"><bdi>${fAlt(p.id,b)}</bdi></span></div>${isE(p.id)?'':wasNow2(b)}${extra}
-    <div class="m"><span class="s">${mline(p.id)}</span></div>`;
-    return tile(p,head,sub+(p.credit?'':'<br><bdi>'+fAlt(p.id,b)+'</bdi>'),inner,'',p.credit?bar:null)}).join('');
+    const inner=p.credit?`${extra}<div class="m"><span class="s">${mline(p.id)}</span></div>`:`${isE(p.id)?'':wasNow2(b)}${extra}${p.id===lentPk()||p.id==='cib'?`<div class="m"><span class="s">${mline(p.id)}</span></div>`:''}`;
+    return tile(p,head,sub,inner,'',p.credit?bar:null,p.credit?'':fAlt(p.id,b))}).join('');
   const gh=goldHold(),gp=g24E();
   const kar=Object.entries(gh.by).filter(([,g])=>Math.abs(g)>0.0001).map(([k,g])=>`${+g.toFixed(2)} ${t('gramsShort')} ${t('karat')} ${k}`).join(' · ')||'0 '+t('gramsShort');
   const gc=goldCost(),gpl=gc.pg>0.0001&&gp?gc.pg*gp-gc.ce:null;
@@ -799,7 +798,7 @@ function renderSettings(){
   const gk=+(st.goldK||24);$('#goldK').value=gk;$('#goldLblT').textContent=t('goldLblK').replace('{k}',gk);if(document.activeElement!==$('#goldIn'))$('#goldIn').value=g24E()?Math.round(g24E()*gk/24):'';
   $('#goldMode').innerHTML=`<option value="1">${t('auto')}</option><option value="0">${t('manual')}</option>`;$('#goldMode').value=st.goldAuto?'1':'0';
   $('#goldAt').textContent=st.goldAt?t('updated')+': '+new Date(st.goldAt).toLocaleString(loc):'';
-  $('#pkSet').innerHTML=S.pockets.map(p=>`<div class="it"><input type="color" value="${p.color}" data-pcolor="${p.id}"><input class="g" value="${esc(nm(p.name))}" data-pname="${p.id}"><select data-pcur="${p.id}" style="width:auto"><option value="USD" ${p.cur!=='EGP'?'selected':''}>$</option><option value="EGP" ${p.cur==='EGP'?'selected':''}>${t('egp')}</option></select><input class="op" type="number" step="0.01" value="${Math.round(bal(p.id)*100)/100}" data-popen="${p.id}"><label class="savchk"><input type="checkbox" data-psav="${p.id}" ${p.sav?'checked':''}>${t('savShort')}</label><button class="x" data-pdel="${p.id}">×</button></div>`).join('');
+  $('#pkSet').innerHTML=S.pockets.map(p=>`<div class="it"><input type="color" value="${p.color}" data-pcolor="${p.id}"><input class="g" value="${esc(nm(p.name))}" data-pname="${p.id}"><select data-pcur="${p.id}" style="width:auto"><option value="USD" ${p.cur!=='EGP'?'selected':''}>$</option><option value="EGP" ${p.cur==='EGP'?'selected':''}>${t('egp')}</option></select><input class="op" type="text" inputmode="decimal" step="0.01" value="${Math.round(bal(p.id)*100)/100}" data-popen="${p.id}"><label class="savchk"><input type="checkbox" data-psav="${p.id}" ${p.sav?'checked':''}>${t('savShort')}</label><button class="x" data-pdel="${p.id}">×</button></div>`).join('');
   $('#catSet').innerHTML=S.cats.map(c=>`<div class="it"><span class="g">${esc(nm(c.name))}</span><span class="muted">${S.tx.filter(x=>x.cat===c.id).length}</span><button class="x" data-cdel="${c.id}">×</button></div>`).join('');
   if(S.v10)renderBankCard();
   $('#lastBk').textContent=S.lastBackup?t('lastBk')+': '+new Date(S.lastBackup).toLocaleString(loc):t('noBk');
@@ -862,7 +861,7 @@ $('#tDel').onclick=()=>{if(!ed||!confirm(t('confirmDel')))return;const x0=ed;if(
 /* deposit split */
 function openDep(){
   $('#dCur').innerHTML=curOpts();$('#dCur').value='USD';
-  $('#dRows').innerHTML=S.pockets.map(p=>`<div class="deprow" style="--c:${p.color}"><span class="n"><i class="dot"></i>${esc(nm(p.name))} <small><bdi>${fP(p.id,bal(p.id))}</bdi></small></span><input type="number" step="0.01" inputmode="decimal" data-dep="${p.id}" placeholder="0"></div>`).join('');
+  $('#dRows').innerHTML=S.pockets.map(p=>`<div class="deprow" style="--c:${p.color}"><span class="n"><i class="dot"></i>${esc(nm(p.name))} <small><bdi>${fP(p.id,bal(p.id))}</bdi></small></span><input type="text" inputmode="decimal" step="0.01" data-dep="${p.id}" placeholder="0"></div>`).join('');
   const d0=new Date(),sal=d0.getDate()>=15?thisMonth():addM(thisMonth(),-1);
   $('#dSal').innerHTML=monthOpts(sal);$('#dMonth2').innerHTML=monthOpts(addM(sal,1));
   $('#dDate').value=today();$('#dNote').value=t('salOf')+' '+mName(sal).split(' ')[0];depSum();open('#mDep')}
@@ -979,7 +978,7 @@ let spX=null;
 const spVal=x=>x.cur==='EGP'&&x.orig!=null?x.orig:x.usd;
 function openSplit(){spX=ed;if(!spX)return;const tot=spVal(spX),cu=spX.cur==='EGP'?t('egp'):'$';
   $('#spInfo').innerHTML=`${esc(spX.note||t('kIn'))}<br>${t('splitTotal')}: <b><bdi>${spX.cur==='EGP'?fEx(tot):fU(tot)}</bdi></b>${spX.old?'<br>'+t('splitOldNote'):''}`;
-  $('#spRows').innerHTML=S.pockets.map(p=>`<div class="deprow" style="--c:${p.color}"><span class="n"><i class="dot"></i>${esc(nm(p.name))} <small>${cu}</small></span><input type="number" step="0.01" inputmode="decimal" data-sp="${p.id}" value="${p.id===spX.pocket?tot:''}" placeholder="0"></div>`).join('');
+  $('#spRows').innerHTML=S.pockets.map(p=>`<div class="deprow" style="--c:${p.color}"><span class="n"><i class="dot"></i>${esc(nm(p.name))} <small>${cu}</small></span><input type="text" inputmode="decimal" step="0.01" data-sp="${p.id}" value="${p.id===spX.pocket?tot:''}" placeholder="0"></div>`).join('');
   spSum();close();open('#mSplit')}
 function spSum(){let s2=0;$$('[data-sp]').forEach(i=>s2+=parseFloat(i.value)||0);const left=Math.round((spVal(spX)-s2)*100)/100;
   $('#spLeft').textContent=(spX.cur==='EGP'?fEx(left):fU(left));$('#spLeft').style.color=Math.abs(left)<0.005?'var(--inc)':'var(--danger)'}
@@ -996,7 +995,7 @@ $('#rSave').onclick=()=>{const v=parseFloat($('#rIn').value);if(!(v>0))return to
 $('#rNet').onclick=async()=>{S.settings.rateAuto=true;close();await getRate(false);getGold(true)};
 /* current balances */
 function openBal(){const ot=oldTotal();$('#oldTot').innerHTML=ot!==null?t('oldSays')+' <bdi>'+fU(ot)+'</bdi>':'';
-  $('#bRows').innerHTML=S.pockets.map(p=>`<div class="deprow" style="--c:${p.color}"><span class="n"><i class="dot"></i>${esc(nm(p.name))} <small>${isE(p.id)?t('egp'):'$'}</small></span><input type="number" step="0.01" inputmode="decimal" data-bal="${p.id}" value="${Math.round(bal(p.id)*100)/100}"></div>`).join('');open('#mBal')}
+  $('#bRows').innerHTML=S.pockets.map(p=>`<div class="deprow" style="--c:${p.color}"><span class="n"><i class="dot"></i>${esc(nm(p.name))} <small>${isE(p.id)?t('egp'):'$'}</small></span><input type="text" inputmode="decimal" step="0.01" data-bal="${p.id}" value="${Math.round(bal(p.id)*100)/100}"></div>`).join('');open('#mBal')}
 $('#retSave').onclick=saveRet;
 $('#bSave').onclick=()=>{$$('[data-bal]').forEach(i=>{const q=pk(i.dataset.bal);q.opening=Math.round(((+q.opening||0)+(parseFloat(i.value)||0)-bal(q.id))*100)/100});save();close();render();toast(t('saved'))};
 /* setup */
@@ -1005,7 +1004,7 @@ function openSetup(){
   oldList=scanOld();
   if(oldList.length){const ds=oldList.map(x=>x.month).sort();$('#suOldW').style.display='flex';
     $('#suOldT').textContent=t('oldFound').replace('{n}',oldList.length).replace('{a}',mName(ds[0])).replace('{b}',mName(ds[ds.length-1]))}
-  else $('#suOldW').style.display='none';$('#suRows').innerHTML=S.pockets.map(p=>`<div class="deprow" style="--c:${p.color}"><span class="n"><i class="dot"></i>${esc(nm(p.name))}</span><input type="number" step="0.01" inputmode="decimal" data-su="${p.id}" placeholder="${isE(p.id)?'0 '+t('egp'):'$0'}"></div>`).join('');$('#suRate').value=S.settings.rate;delete $('#suRate').dataset.dirty;$('#suRate').oninput=()=>$('#suRate').dataset.dirty=1;open('#mSetup')}
+  else $('#suOldW').style.display='none';$('#suRows').innerHTML=S.pockets.map(p=>`<div class="deprow" style="--c:${p.color}"><span class="n"><i class="dot"></i>${esc(nm(p.name))}</span><input type="text" inputmode="decimal" step="0.01" data-su="${p.id}" placeholder="${isE(p.id)?'0 '+t('egp'):'$0'}"></div>`).join('');$('#suRate').value=S.settings.rate;delete $('#suRate').dataset.dirty;$('#suRate').oninput=()=>$('#suRate').dataset.dirty=1;open('#mSetup')}
 $('#suSave').onclick=()=>{$$('[data-su]').forEach(i=>pk(i.dataset.su).opening=parseFloat(i.value)||0);
   const g=parseFloat($('#suGold').value),gpE=parseFloat($('#suGoldP').value)||0;if(g>0)S.tx.push({id:uid(),ts:Date.now(),kind:'gold',side:'buy',grams:g,karat:+$('#suKarat').value,usd:gpE?Math.round(gpE/R()*100)/100:0,cur:'EGP',orig:gpE||null,rate:R(),pocket:'',month:thisMonth(),date:today(),note:t('openingGold')});
   const r=parseFloat($('#suRate').value);if(r>0&&$('#suRate').dataset.dirty){S.settings.rateReal=true;S.settings.rate=r;S.settings.rateAuto=false;S.settings.rateAt=Date.now()}
@@ -1144,7 +1143,7 @@ function ibStat(it){if(it.st)return 'skip';if(dupTx(it))return 'ask';
   if(it.type==='atm')return holdsOpen()>0.004?'ask':'ready';
   if(it.type==='ccpay')return 'ready';return 'ask'}
 let pulling=false;
-async function pullInbox(manual){const k=getKey();if(!k||pulling)return;pulling=true;
+async function pullInbox(manual){const k=getKey();if(!k||pulling||!S.v10||!S.goDone)return;pulling=true;
   try{const r=await fetch(IN_URL+'?key='+encodeURIComponent(k));const d=await r.json();
     if(!d.ok){if(manual)toast(t('keyBad'));return}
     const seen=S.smsSeen||(S.smsSeen={}),from=S.settings.smsFrom||'0000-00-00',ack=[];let n=0;
@@ -1208,7 +1207,7 @@ function renderInbox(){const L=S.inbox||[],A=L.filter(i=>ibStat(i)==='ask'),Rd=L
   let h='';
   if(!L.length)h=`<div class="empty">${t('noIb')}${getKey()?'':'<br><button class="lnk" data-act="golink">'+t('linkBan')+'</button>'}</div>`;
   if(A.length)h+=`<h4>${t('needAns')} <span class="muted">${A.length}</span></h4>`+A.map(it=>`<div class="it ask"><div class="top2"><span>${esc(iTitle(it))}</span>${amtH(it)}</div><div class="sub2">${sub(it)}</div>
-     ${it.type==='ipin'?'':`<div class="raw">${esc(it.text)}</div>`}<div class="row3"><span class="muted" style="font-size:12.5px">${dupTx(it)?t('oDupS'):it.type==='debit'||it.type==='credit'?t('choose')+' '+t('category'):t('whatIs')}</span><button class="okb y" data-ask="${it.id}">${t('choose')}</button></div></div>`).join('');
+     ${it.type==='ipin'?'':`<div class="raw">${esc(it.text)}</div>`}<div class="row3"><span class="muted" style="font-size:12.5px">${dupTx(it)?t('oDupS'):it.type==='debit'||it.type==='credit'?t('choose')+' '+t('category'):it.type==='acct'?t('acctHint'):t('whatIs')}</span><button class="okb y" data-ask="${it.id}">${t('choose')}</button></div></div>`).join('');
   if(Rd.length)h+=`<h4>${t('readyL')} <button class="okb" data-ibok="all">✓ ${t('confirmAll')} (${Rd.length})</button></h4>`+Rd.map(it=>{const pc=placeCat(it.place);const lab=it.type==='atm'?pn('cib')+' ← '+pn('cash'):it.type==='ccpay'?pn('cib')+' ← '+pn('cc'):pc&&cat(pc.cat)?nm(cat(pc.cat).name):'';
      return `<div class="it"><div class="top2"><span>${esc(iTitle(it))}</span>${amtH(it)}</div><div class="sub2">${sub(it)}</div><div class="row3"><span class="tagc">${esc(lab)}</span><span style="display:flex;gap:6px"><button class="okb g" data-ask="${it.id}">✎</button><button class="okb" data-ibok="${it.id}">✓ ${t('confirm')}</button></span></div></div>`}).join('');
   if(Sk.length)h+=`<h4>${t('skipL')}</h4>`+Sk.map(it=>`<div class="it skip"><div class="top2"><span>${esc(iTitle(it))}</span>${amtH(it)}</div><div class="sub2">${sub(it)} · ${it.st==='pair'?t('pairNote'):it.st==='merged'?t('mergedNote'):t('dupNote')}</div><div class="row3"><span></span><button class="okb g" data-ibx="${it.id}">✓</button></div></div>`).join('');
@@ -1261,6 +1260,8 @@ function renderBankCard(){const k=getKey(),lp=S.settings.lastPull;
   const P={};Object.entries(S.places||{}).forEach(([k,v])=>{const g=v.name+'|'+v.cat;(P[g]=P[g]||{v,ks:[]}).ks.push(k)});const PL=Object.values(P);
   $('#placeCard').innerHTML=`<h2>${t('placesT')}</h2>`+(PL.length?PL.map(o=>`<div class="it"><span class="g">${esc(o.v.name)}</span><span class="muted">${esc(nm(cat(o.v.cat)&&cat(o.v.cat).name))}</span><button class="x" data-pldel="${esc(o.ks.join('|'))}">×</button></div>`).join(''):`<p class="muted">${t('noPlaces')}</p>`);
   $('#placeCard').onclick=e=>{const d=e.target.closest('[data-pldel]');if(d){d.dataset.pldel.split('|').forEach(k=>delete S.places[k]);save();render()}}}
+document.addEventListener('focusin',e=>{const el=e.target;if(el.matches&&el.matches('input[inputmode=decimal]'))setTimeout(()=>{try{el.setSelectionRange(0,el.value.length)}catch(_){}},30)});
+document.addEventListener('input',e=>{const el=e.target;if(!(el.matches&&el.matches('input[inputmode=decimal]')))return;const v=el.value,n=v.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫,]/g,'.').replace(/[^0-9.\-]/g,'');if(n!==v)el.value=n},true);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pullInbox(false)});
 
 /* nav */
