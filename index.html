@@ -958,7 +958,7 @@ function drawTx(){
   $('#tToW').style.display=tk==='move'?'':'none';$('#tTo').innerHTML=pickHtml(tTo,tFrom);
   $('#tIPW').style.display=tk==='out'&&tFrom==='cib'?'':'none';$('#tCatW').style.display=tk==='out'?'':'none';$('#tPlaceW').style.display=tk==='out'?'':'none';
   {const names=new Set(Object.values(S.places||{}).map(v=>v.name));S.tx.forEach(x=>{if(x.place)names.add(x.place)});$('#placeList').innerHTML=[...names].map(n=>`<option value="${esc(n)}">`).join('');
-   const rec=[];[...S.tx].sort(sortTx).forEach(x=>{if(x.place&&x.kind!=='in'&&!rec.includes(x.place)&&rec.length<8)rec.push(x.place)});Object.values(S.places||{}).forEach(v=>{if(rec.length<10&&!rec.includes(v.name)&&logoFor(v.name))rec.push(v.name)});const cur=$('#tPlace').value.trim();
+   const rec=recentPlaces();const cur=$('#tPlace').value.trim();
    $('#tPlc').innerHTML=rec.map(n=>`<button type="button" class="${n===cur?'on':''}" data-plc="${esc(n)}">${ltHtml(n)}${esc(n)}</button>`).join('')}
   {const use={};S.tx.forEach(x=>{if(x.cat)use[x.cat]=(use[x.cat]||0)+1});const L=[...S.cats].sort((a,b)=>(use[b.id]||0)-(use[a.id]||0));const lim=tCatAll?L.length:10;let sh=L.slice(0,lim);if(tCat&&!sh.some(c=>c.id===tCat)&&cat(tCat))sh.push(cat(tCat));
    $('#tNewC').placeholder=t('newCatPh');
@@ -979,9 +979,14 @@ $('#tFrom').onclick=e=>{const o=e.target.closest('[data-p]');if(!o)return;if(tFr
 $('#tTo').onclick=e=>{const o=e.target.closest('[data-p]');if(!o)return;tTo=o.dataset.p;drawTx()};
 $('#tLots').onclick=e=>{const o=e.target.closest('[data-lot]');if(!o)return;tLot=o.dataset.lot;drawTx()};
 $('#tCats').onclick=e=>{if(e.target.closest('[data-call]')){tCatAll=!tCatAll;drawTx();return}const o=e.target.closest('[data-c]');if(!o)return;tCat=o.dataset.c;drawTx()};
-let tCatAll=false;
-function addCat(){const v=$('#tNewC').value.trim();if(!v)return;const ex=S.cats.find(c=>nm(c.name).trim()===v||(c.name&&(c.name.ar===v||c.name.en===v)));
-  if(ex)tCat=ex.id;else{const id='u'+uid();S.cats.push({id,name:{ar:v,en:v}});tCat=id;save();toast(t('catAdded'))}$('#tNewC').value='';drawTx()}
+let tCatAll=false,akCatAll=false,akPlaceV=null;
+const BRAND={arafa:'حاج عرفة',shams:'شمس بيروت',seoudi:'سعودي',carrefour:'كارفور',voila:'VOILA',bazooka:'Bazooka',purple:'Breadfast',talabat:'طلبات',uber:'Uber'};
+function brandName(s){if(!s)return null;for(const [n,re] of LOGO_KW)if(BRAND[n]&&re.test(s))return BRAND[n];return null}
+function recentPlaces(){const rec=[];[...S.tx].sort(sortTx).forEach(x=>{if(x.place&&x.kind!=='in'&&!rec.includes(x.place)&&rec.length<8)rec.push(x.place)});Object.values(S.places||{}).forEach(v=>{if(rec.length<10&&!rec.includes(v.name)&&logoFor(v.name))rec.push(v.name)});Object.values(BRAND).forEach(n=>{if(rec.length<14&&!rec.includes(n))rec.push(n)});return rec}
+function catChips(sel,all,attr,moreAttr){const use={};S.tx.forEach(x=>{if(x.cat)use[x.cat]=(use[x.cat]||0)+1});const L=[...S.cats].sort((a,b)=>(use[b.id]||0)-(use[a.id]||0));let sh=all?L:L.slice(0,10);if(sel&&!sh.some(c=>c.id===sel)&&cat(sel))sh.push(cat(sel));
+  return sh.map(c=>`<button type="button" class="chip ${c.id===sel?'on':''}" ${attr}="${c.id}">${CEMO[c.id]?CEMO[c.id]+' ':''}${esc(nm(c.name))}</button>`).join('')+(L.length>10?`<button type="button" class="chip more2" ${moreAttr}="1">${all?t('lessC'):t('moreC')+' ('+(L.length-10)+')'}</button>`:'')}
+function newCat(v){v=(v||'').trim();if(!v)return null;const ex=S.cats.find(c=>nm(c.name).trim()===v||(c.name&&(c.name.ar===v||c.name.en===v)));if(ex)return ex.id;const id='u'+uid();S.cats.push({id,name:{ar:v,en:v}});save();toast(t('catAdded'));return id}
+function addCat(){const id=newCat($('#tNewC').value);if(!id)return;tCat=id;$('#tNewC').value='';drawTx()}
 $('#tNewCB').onclick=addCat;$('#tNewC').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addCat()}};
 $('#tSave').onclick=()=>{
   const a=parseFloat($('#tAmt').value),c=$('#tCur').value;
@@ -1413,24 +1418,30 @@ $('#ibBody').onclick=e=>{const a=e.target.closest('[data-ask]');if(a){openAsk(a.
 $('#ibPull').onclick=()=>pullInbox(true);
 let akIt=null,akCh=null,akCat=null,akLoan=null;
 const ipMemo=it=>it.type==='ipout'&&(S.settings.ipMemo||{})[String(+it.amt)]||null;
-function openAsk(id){akIt=S.inbox.find(i=>i.id===id);if(!akIt)return;akCh=defChoice(akIt);const pc=placeCat(akIt.place);akCat=pc?pc.cat:null;{const mm=ipMemo(akIt);if(mm&&cat(mm.cat)&&!dupTx(akIt)){akCh='spend';akCat=mm.cat}}akLoan=null;drawAsk();$('#mAsk').classList.add('open');$('#mAsk .modal').scrollTop=0}
+function openAsk(id){akIt=S.inbox.find(i=>i.id===id);if(!akIt)return;akPlaceV=null;akCatAll=false;akCh=defChoice(akIt);const pc=placeCat(akIt.place);akCat=pc?pc.cat:null;{const mm=ipMemo(akIt);if(mm&&cat(mm.cat)&&!dupTx(akIt)){akCh='spend';akCat=mm.cat}}akLoan=null;drawAsk();$('#mAsk').classList.add('open');$('#mAsk .modal').scrollTop=0}
 function drawAsk(){const it=akIt;const pc=placeCat(it.place);const L=choicesFor(it);
   let h=`<div class="it" style="margin-top:4px"><div class="top2"><span>${esc(iTitle(it))}</span><span style="text-align:end"><bdi>${iSign(it)}${fEx(it.amt)}</bdi>${feeOf(it)?`<small style="display:block;font-size:11.5px;color:var(--muted)">+ ${t('feeL')} <bdi>${fEx(feeOf(it))}</bdi></small>`:''}</span></div><div class="sub2">${esc(iDate(it))} · ${esc(pn(srcPk(it)))}${it.ap?' · Apple Pay':''}</div>${it.type==='ipin'?'':`<div class="raw">${esc(it.text)}</div>`}</div>`;
   {const mm=ipMemo(it);if(mm&&cat(mm.cat))h+=`<div class="memo"><b>${esc(mm.place)} · ${esc(nm(cat(mm.cat).name))}</b><small>${t('memoS')}</small></div>`}
   if(it.amb)h+=`<div class="lbl">${t('dirQ')}</div><div class="dirb"><button class="${it.type==='unknownIn'?'on':''}" data-dir="in">⬇ ${t('dirIn')}</button><button class="${it.type==='unknownOut'?'on':''}" data-dir="out">⬆ ${t('dirOut')}</button></div>`;
   if(!L.length){$('#akBody').innerHTML=h;return}
   if(L.length>2||it.type!=='debit'&&it.type!=='credit')h+=`<div class="lbl">${t('whatIs')}</div><div class="optl">${L.map(([k,a,b])=>`<div class="o ${k===akCh?'on':''}" data-ch="${k}"><b>${t(a)}</b>${b?`<small>${t(b)}</small>`:''}</div>`).join('')}</div>`;
-  if(akCh==='spend'){h+=`<label class="f"><span>${t('place')}</span><input id="akPlace" value="${esc(ipMemo(it)?ipMemo(it).place:pc?pc.name:(it.place||''))}" list="placeList" autocomplete="off"></label>
-     <div class="lbl">${t('category')}</div><div class="chips" id="akCats">${S.cats.map(c=>`<button class="chip ${c.id===akCat?'on':''}" data-akc="${c.id}">${esc(nm(c.name))}</button>`).join('')}</div>
+  if(akCh==='spend'){const pv=akPlaceV!=null?akPlaceV:(ipMemo(it)?ipMemo(it).place:pc?pc.name:(brandName(it.place)||it.place||''));h+=`<label class="f"><span>${t('place')}</span><input id="akPlace" value="${esc(pv)}" list="placeList" autocomplete="off"></label>
+     <div class="plc">${recentPlaces().map(n=>`<button type="button" class="${n===pv?'on':''}" data-akp="${esc(n)}">${ltHtml(n)}${esc(n)}</button>`).join('')}</div>
+     <div class="lbl">${t('category')}</div><div class="newc"><input id="akNewC" autocomplete="off" placeholder="${esc(t('newCatPh'))}"><button type="button" id="akNewCB">+</button></div><div class="chips" id="akCats">${catChips(akCat,akCatAll,'data-akc','data-akall')}</div>
      <label class="chkl"><input type="checkbox" id="akRem" checked>${t('remember')}</label>`}
   if(akCh==='give'||akCh==='holdOut'||akCh==='holdIn'||akCh==='cash'&&it.type!=='atm')h+=`<label class="f"><span>${t(akCh==='holdIn'?'whoOpt':'toWhom')}</span><input id="akNote" autocomplete="off"></label>`;
   if(akCh==='loan')h+=`<label class="f"><span>${t('lentTo')}</span><input id="akPerson" autocomplete="off"></label>`;
   if(akCh==='ret')h+=`<div class="optl">${openLoansL().map(l=>`<div class="o ${akLoan===l.id?'on':''}" data-loan="${l.id}"><b>${esc(l.person||'')}</b><small>${t('remainL')} ${l.cur==='EGP'?fEx(loanLeft(l)):fU(loanLeft(l))}</small></div>`).join('')}</div>`;
   $('#akBody').innerHTML=h}
-$('#akBody').onclick=e=>{const dd=e.target.closest('[data-dir]');if(dd&&akIt){akIt.type=dd.dataset.dir==='in'?'unknownIn':'unknownOut';akCh=defChoice(akIt);save();drawAsk();return}
+$('#akBody').onclick=e=>{if($('#akPlace'))akPlaceV=$('#akPlace').value;
+  if(e.target.closest('#akNewCB')){const id=newCat($('#akNewC').value);if(id){akCat=id;drawAsk()}return}
+  if(e.target.closest('[data-akall]')){akCatAll=!akCatAll;drawAsk();return}
+  const ap=e.target.closest('[data-akp]');if(ap){akPlaceV=ap.dataset.akp;const m=placeCat(akPlaceV);if(m)akCat=m.cat;else{const x=[...S.tx].sort(sortTx).find(y=>y.place===akPlaceV&&y.cat);if(x)akCat=x.cat}drawAsk();return}
+  const dd=e.target.closest('[data-dir]');if(dd&&akIt){akIt.type=dd.dataset.dir==='in'?'unknownIn':'unknownOut';akCh=defChoice(akIt);save();drawAsk();return}
   const c=e.target.closest('[data-ch]');if(c){akCh=c.dataset.ch;drawAsk();return}
   const k=e.target.closest('[data-akc]');if(k){akCat=k.dataset.akc;$$('#akCats .chip').forEach(b=>b.classList.toggle('on',b.dataset.akc===akCat));return}
   const l=e.target.closest('[data-loan]');if(l){akLoan=l.dataset.loan;drawAsk()}};
+$('#akBody').addEventListener('keydown',e=>{if(e.target.id==='akNewC'&&e.key==='Enter'){e.preventDefault();akPlaceV=$('#akPlace')?$('#akPlace').value:akPlaceV;const id=newCat(e.target.value);if(id){akCat=id;drawAsk()}}});
 $('#akBack').onclick=()=>{$('#mAsk').classList.remove('open')};
 $('#akSave').onclick=()=>{const it=akIt;if(!it)return;const o={};if(!akCh)return toast(t('needDir'));
   if(akCh==='spend'){if(!akCat)return toast(t('needCat'));o.cat=akCat;o.place=($('#akPlace')||{}).value||it.place;o.remember=$('#akRem')?$('#akRem').checked:true}
