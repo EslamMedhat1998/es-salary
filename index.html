@@ -996,7 +996,7 @@ $('#tSave').onclick=()=>{
   const r=txR();const usd=c==='EGP'?a/r:a;
   const isLoan=tk==='loan';
   const place=tk==='out'?$('#tPlace').value.trim():'';
-  const o={via:tk==='out'&&tFrom==='cib'&&$('#tIP').checked?'ip':(ed&&ed.via)||undefined,kind:isLoan||fxOut?'move':tk,rate:r,place:place||null,usd:Math.round(usd*10000)/10000,cur:c,orig:c==='EGP'?a:null,pocket:tFrom,to:tk==='move'?tTo:(isLoan?lentPk():fxOut?'cib':null),cat:tk==='out'?tCat:null,month:$('#tMonth').value,date:$('#tDate').value||today(),note:$('#tNote').value.trim()};
+  const o={via:tk==='out'&&tFrom==='cib'?($('#tIP').checked?'ip':(ed&&ed.via==='ap'?'ap':undefined)):(ed&&ed.via)||undefined,kind:isLoan||fxOut?'move':tk,rate:r,place:place||null,usd:Math.round(usd*10000)/10000,cur:c,orig:c==='EGP'?a:null,pocket:tFrom,to:tk==='move'?tTo:(isLoan?lentPk():fxOut?'cib':null),cat:tk==='out'?tCat:null,month:$('#tMonth').value,date:$('#tDate').value||today(),note:$('#tNote').value.trim()};
   if(isLoan){o.sub='loan';o.person=$('#tPerson').value.trim()}else if(ed&&ed.sub==='loan'){o.sub=null;o.person=null}
   if(tk==='out')o.sub=fxOut?'fx':(ed&&ed.sub&&ed.kind==='out'?ed.sub:null);
   if(place&&o.cat&&!fxOut){S.places=S.places||{};S.places[pkey(place)]={name:place,cat:o.cat}}
@@ -1280,6 +1280,7 @@ function migrate10(){
   if(!S.settings.subs)S.settings.subs=[{n:'iCloud',a:179.99,f:5.39},{n:'iCloud 2',a:179.99,f:5.39},{n:'Google',a:94.99,f:2.84},{n:'أنغامي',a:104.99,f:1.53}];
   if(!S.settings.ipMemo)S.settings.ipMemo={'320':{place:'فاتورة الموبايل',cat:'n_subs'}};
   if(!S.settings.cards)S.settings.cards={'6565':'cib','0298':'cib','5016':'cc'};
+  (S.tx||[]).forEach(x=>{if(x.via||x.src!=='sms')return;const v=x.orig!=null?x.orig:null;if(v==null)return;const d=(S.smsDone||[]).find(d=>(d.type==='ipout'||d.type==='ipin')&&Math.abs(d.amt-v)<0.01&&d.date===x.date&&((d.type==='ipin')===(x.kind==='in')));if(d)x.via='ip'});
   S.v10=true}
 const GW=/^\s*(my\s*fatoora+h*|fawry|paymob|geidea|paysky|kashier|accept)\s+/i;
 function placeCat(place){const P=S.places||{};const t1=k=>{if(!k)return null;if(P[k]&&cat(P[k].cat))return P[k];for(const kk in P){if(kk&&(k===kk||k.startsWith(kk+' '))&&cat(P[kk].cat))return P[kk]}return null};
