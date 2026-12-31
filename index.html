@@ -988,13 +988,14 @@ $('#tTo').onclick=e=>{const o=e.target.closest('[data-p]');if(!o)return;tTo=o.da
 $('#tLots').onclick=e=>{const o=e.target.closest('[data-lot]');if(!o)return;tLot=o.dataset.lot;drawTx()};
 $('#tCats').onclick=e=>{if(e.target.closest('[data-call]')){tCatAll=!tCatAll;drawTx();return}const o=e.target.closest('[data-c]');if(!o)return;tCat=o.dataset.c;drawTx()};
 const ipFee=v=>r2(Math.min(20,Math.max(0.5,v*0.001)));
-function ipFeeFix(x){if(!x||x.via!=='ip'||x.pocket!=='cib'||x.kind==='in')return false;const v=x.orig!=null?x.orig:x.usd*(x.rate||R());
+function ipFeeFix(x){if(!x||x.via!=='ip'||x.pocket!=='cib'||x.kind==='in'||x.cat==='n_fee'||x.feeFor||/-fee$/.test(x.smsId||''))return false;const v=x.orig!=null?x.orig:x.usd*(x.rate||R());
   const has=S.tx.some(y=>y.feeFor===x.id||(x.smsId&&y.smsId===x.smsId+'-fee'));if(has)return false;const f=ipFee(v),r=x.rate||R();
   S.tx.push({id:uid(),ts:(x.ts||Date.now())+1,kind:'out',pocket:'cib',cur:'EGP',orig:f,usd:Math.round(f/r*10000)/10000,rate:r,month:x.month,date:x.date,cat:cat('n_fee')?'n_fee':'c10',place:t('feeIp'),note:'',feeFor:x.id,src:'auto'});return true}
 let tCatAll=false,akCatAll=false,akPlaceV=null;
 const BRAND={arafa:'حاج عرفة',shams:'شمس بيروت',seoudi:'سعودي',carrefour:'كارفور',voila:'VOILA',bazooka:'Bazooka',purple:'Breadfast',talabat:'طلبات',uber:'Uber'};
 function brandName(s){if(!s)return null;for(const [n,re] of LOGO_KW)if(BRAND[n]&&re.test(s))return BRAND[n];return null}
-function recentPlaces(){const rec=[];[...S.tx].sort(sortTx).forEach(x=>{if(x.place&&x.kind!=='in'&&!rec.includes(x.place)&&rec.length<8)rec.push(x.place)});Object.values(S.places||{}).forEach(v=>{if(rec.length<10&&!rec.includes(v.name)&&logoFor(v.name))rec.push(v.name)});Object.values(BRAND).forEach(n=>{if(rec.length<14&&!rec.includes(n))rec.push(n)});return rec}
+const isFeePl=n=>/^رسوم /.test(n||'');
+function recentPlaces(){const rec=[];[...S.tx].sort(sortTx).forEach(x=>{if(x.place&&x.kind!=='in'&&x.cat!=='n_fee'&&!isFeePl(x.place)&&!rec.includes(x.place)&&rec.length<8)rec.push(x.place)});Object.values(S.places||{}).forEach(v=>{if(rec.length<10&&!rec.includes(v.name)&&!isFeePl(v.name)&&logoFor(v.name))rec.push(v.name)});Object.values(BRAND).forEach(n=>{if(rec.length<14&&!rec.includes(n))rec.push(n)});return rec}
 function catChips(sel,all,attr,moreAttr){const use={};S.tx.forEach(x=>{if(x.cat)use[x.cat]=(use[x.cat]||0)+1});const L=[...S.cats].sort((a,b)=>(use[b.id]||0)-(use[a.id]||0));let sh=all?L:L.slice(0,10);if(sel&&!sh.some(c=>c.id===sel)&&cat(sel))sh.push(cat(sel));
   return sh.map(c=>`<button type="button" class="chip ${c.id===sel?'on':''}" ${attr}="${c.id}">${CEMO[c.id]?CEMO[c.id]+' ':''}${esc(nm(c.name))}</button>`).join('')+(L.length>10?`<button type="button" class="chip more2" ${moreAttr}="1">${all?t('lessC'):t('moreC')+' ('+(L.length-10)+')'}</button>`:'')}
 function newCat(v){v=(v||'').trim();if(!v)return null;const ex=S.cats.find(c=>nm(c.name).trim()===v||(c.name&&(c.name.ar===v||c.name.en===v)));if(ex)return ex.id;const id='u'+uid();S.cats.push({id,name:{ar:v,en:v}});save();toast(t('catAdded'));return id}
@@ -1295,6 +1296,7 @@ function migrate10(){
   if(!S.settings.ipMemo)S.settings.ipMemo={'320':{place:'فاتورة الموبايل',cat:'n_subs'}};
   if(!S.settings.cards)S.settings.cards={'6565':'cib','0298':'cib','5016':'cc'};
   (S.tx||[]).forEach(x=>{if(x.via||x.src!=='sms')return;const v=x.orig!=null?x.orig:null;if(v==null)return;const d=(S.smsDone||[]).find(d=>(d.type==='ipout'||d.type==='ipin')&&Math.abs(d.amt-v)<0.01&&d.date===x.date&&((d.type==='ipin')===(x.kind==='in')));if(d)x.via='ip'});
+  {const ids=new Set(S.tx.filter(y=>y.cat==='n_fee'||/-fee$/.test(y.smsId||'')).map(y=>y.id));S.tx=S.tx.filter(y=>!(y.feeFor&&ids.has(y.feeFor)))}
   (S.tx||[]).forEach(x=>{if(x.via==='ip'&&x.src==='sms'&&x.date>='2026-12-27')ipFeeFix(x)});
   S.v10=true}
 const GW=/^\s*(my\s*fatoora+h*|fawry|paymob|geidea|paysky|kashier|accept)\s+/i;
@@ -1309,9 +1311,9 @@ const setKey=k=>{try{localStorage.setItem('es_key',k)}catch(e){}};
 const num=s=>parseFloat(String(s).replace(/,/g,''));
 const MON3={JAN:'01',FEB:'02',MAR:'03',APR:'04',MAY:'05',JUN:'06',JUL:'07',AUG:'08',SEP:'09',OCT:'10',NOV:'11',DEC:'12'};
 const dmy=s=>{const m=String(s||'').match(/(\d{2})\/(\d{2})\/(\d{2})/);return m?'20'+m[3]+'-'+m[2]+'-'+m[1]:null};
-function parseSms(raw,at){const s=String(raw||'').replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff\u00a0]/g,' ').replace(/\s+/g,' ').trim();const fb=String(at||'').slice(0,10)||today();let m;
+function parseSms(raw,at){const s=String(raw||'').replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff\u00a0\u0640]/g,m=>m==='\u0640'?'ـ':' ').replace(/[\u2217\uff0a\u204e\u066d\u2731]/g,'*').replace(/ى/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s+/g,' ').trim();const fb=String(at||'').slice(0,10)||today();let m;
   const bal=(s.match(/الرصيد المتاح\s*\.?\s*EGP\s*([\d,]+(?:\.\d+)?)/)||[])[1];
-  const R0=o=>Object.assign({clean:s,date:fb,time:'',place:'',card:''},o);
+  const R0=o=>{const r=Object.assign({clean:s,date:fb,time:'',place:'',card:''},o);if(!/^\d{4}-\d{2}-\d{2}$/.test(r.date)||dayDiff(r.date,fb)>40)r.date=fb;return r};
   if(m=s.match(/تم خصم (?:مبلغ )?EGP ?([\d,]+(?:\.\d+)?) من بطاقة الخصم المباشر.*?(\d{4})(.*?)عند (.+?) في (\d{2}\/\d{2}\/\d{2}) ?(\d{1,2}:\d{2})?/))
     return R0({type:'debit',amt:num(m[1]),card:m[2],ap:/apple pay/i.test(m[3]),place:m[4].trim(),date:dmy(m[5])||fb,time:m[6]||'',bal:bal?num(bal):null});
   if(m=s.match(/تم سحب مبلغ EGP ?([\d,]+(?:\.\d+)?) من بطاقة الخصم المباشر.*?(\d{4}) من (.+?) في (\d{2}\/\d{2}\/\d{2}) ?(\d{1,2}:\d{2})?/))
@@ -1326,11 +1328,14 @@ function parseSms(raw,at){const s=String(raw||'').replace(/[\u200b-\u200f\u202a-
   if(m=s.match(/account ending with \**(\d{4}) is debited with amount EGP ?([\d,]+(?:\.\d+)?) ?DR On (\d{1,2}) ([A-Za-z]{3}) (\d{4})/i))
     return R0({type:'acct',amt:num(m[2]),card:m[1],date:m[5]+'-'+(MON3[m[4].toUpperCase()]||'01')+'-'+String(m[3]).padStart(2,'0')});
   if(m=s.match(/تم سداد مبلغ ([\d,]+(?:\.\d+)?) جم (?:فى|في) بطاقتكم الائتمانية المنتهية بـ ?(\d{4}) بتاريخ (\d{2})-(\d{2})-(\d{2})/))
-    return R0({type:'ccpay',amt:num(m[1]),card:m[2],date:'20'+m[3]+'-'+m[4]+'-'+m[5]});
+    {const a='20'+m[5]+'-'+m[4]+'-'+m[3],b2='20'+m[3]+'-'+m[4]+'-'+m[5],lim=new Date(Date.now()+3*864e5).toISOString().slice(0,10);return R0({type:'ccpay',amt:num(m[1]),card:m[2],date:a})}
   if(m=s.match(/تحويل لحظي بمبلغ ([\d,]+(?:\.\d+)?) ?جم من حسابك المنتهي ?بـ? ?\**(\d{4}).*?بتاريخ (\d{4}-\d{2}-\d{2}) ?(\d{1,2}:\d{2})?/))
     return R0({type:'ipout',amt:num(m[1]),card:m[2],date:m[3],time:m[4]||''});
   if(m=s.match(/تحويل لحظي بمبلغ ([\d,]+(?:\.\d+)?) ?جم (?:إلى|الى|إلي|الي|ألى|أل) ?حسابك المنتهي ?بـ? ?\**(\d{4}).*?بتاريخ (\d{4}-\d{2}-\d{2}) ?(\d{1,2}:\d{2})?/))
     return R0({type:'ipin',amt:num(m[1]),card:m[2],date:m[3],time:m[4]||'',clean:s.replace(/ من .+? برقم مرجعي/,' برقم مرجعي')});
+  if(/تحويل لحظي|انستا ?باي|إنستاباي|instapay/i.test(s)&&(m=s.match(/بمبلغ ([\d,]+(?:\.\d+)?)/))){const amt=num(m[1]),inn=/(?:إلى|الى|إلي|الي|ألى) ?حساب/.test(s),out=/من حساب/.test(s);
+    if(inn!==out){const d=(s.match(/(\d{4}-\d{2}-\d{2}) ?(\d{1,2}:\d{2})?/)||[]);const card=(s.match(/(\d{4})(?!\d)[^\d]{0,40}(?:من|برقم)/)||s.match(/[*]+\s*(\d{4})/)||[])[1]||'0298';
+      return R0(inn?{type:'ipin',amt,card,date:d[1]||fb,time:d[2]||'',clean:s.replace(/ من .+? برقم مرجعي/,' برقم مرجعي')}:{type:'ipout',amt,card,date:d[1]||fb,time:d[2]||''})}}
   m=s.match(/EGP ?([\d,]+(?:\.\d+)?)|([\d,]+(?:\.\d+)?) ?جم/);
   const inc=/(?:إلى|الى|إلي|الي) ?حساب|إيداع|ايداع|اضافة|إضافة|credited|received/i.test(s);
   return R0({amb:1,type:inc?'unknownIn':'unknown',amt:m?num(m[1]||m[2]):0,card:(s.match(/(\d{4})(?!\d)/)||[])[1]||''})}
@@ -1393,7 +1398,7 @@ function applyItem(it,ch,o){o=o||{};const r=R(),date=it.date||today(),pid=srcPk(
   if(ch==='spend'||ch==='give'){const c=ch==='give'?(cat('n_give')?'n_give':o.cat):o.cat;const place=(o.place||'').trim();
     push({kind:'out',pocket:['ipout','acct','unknownOut'].includes(it.type)?'cib':pid,cat:c||'c10',place:place||null});
     if(it.type==='ipout'&&ch==='spend'&&place&&c){S.settings.ipMemo=S.settings.ipMemo||{};S.settings.ipMemo[String(+it.amt)]={place,cat:c}}
-    if(place&&c&&o.remember!==false&&ch==='spend'&&it.type!=='ipout'){S.places[pkey(it.place||place)]={name:place,cat:c};if(pkey(place)!==pkey(it.place||place))S.places[pkey(place)]={name:place,cat:c}}}
+    if(place&&c&&o.remember!==false&&ch==='spend'&&it.type!=='ipout'&&!isFeePl(place)){S.places[pkey(it.place||place)]={name:place,cat:c};if(pkey(place)!==pkey(it.place||place))S.places[pkey(place)]={name:place,cat:c}}}
   else if(ch==='cash')push({kind:'move',pocket:'cib',to:'cash',note:o.note||(it.type==='atm'?it.place:'')});
   else if(ch==='depCash')push({kind:'move',pocket:'cash',to:'cib',note:it.place||''});
   else if(ch==='cashIn')push({kind:'move',pocket:'cash',to:'cib',sub:'xch'});
