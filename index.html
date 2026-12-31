@@ -786,8 +786,9 @@ function renderHome(){
     const inner=p.credit?`${extra}<div class="m"><span class="s">${mline(p.id)}</span></div>`:`${isE(p.id)?'':wasNow2(b)}${extra}${p.id===lentPk()||p.id==='cib'?`<div class="m"><span class="s">${mline(p.id)}</span></div>`:''}`;
     let summ='',spct=null;
     if(!isE(p.id)&&!p.sav){const E=v=>fE(v*R());let put,took,left,L1,L2;
-      if(p.id===SAL){const {lots}=salLots();const pm=S.tx.filter(x=>x.pocket===p.id&&x.kind==='in'&&x.month<=vm).map(x=>x.month).sort().pop()||vm;
-        put=S.tx.filter(x=>x.pocket===p.id&&x.kind==='in'&&x.month===pm).reduce((a,x)=>a+amt(x,p.id),0);left=Math.max(lots[pm]||0,0);took=Math.max(put-left,0);L1=t('cameIn');L2=t('spentFrom')}
+      if(p.id===SAL){const {lots}=salLots();const nx=addM(vm,1);const pm=S.tx.filter(x=>x.pocket===p.id&&x.kind==='in'&&x.month<=nx).map(x=>x.month).sort().pop()||vm;
+        put=S.tx.filter(x=>x.pocket===p.id&&x.kind==='in'&&x.month===pm).reduce((a,x)=>a+amt(x,p.id),0);left=Math.max(lots[pm]||0,0);
+        took=S.tx.reduce((a,x)=>a+(x.pocket===p.id&&x.lots?x.lots.filter(z=>z.lot===pm).reduce((c,z)=>c+z.v,0):0),0);L1=t('cameIn')+' · '+esc(lotLabel(pm));L2=t('spentFrom')}
       else{put=ms.inn;took=ms.out;left=b;L1=t('putIn2');L2=t('tookOut2')}
       if(put>0){spct=Math.round(Math.min(100,left/put*100));summ=`<div class="pbar"><i style="width:${spct}%"></i></div><div class="l3"><div>${L1}<b>${fU(put)}</b><small><bdi>${E(put)}</bdi></small></div><div>${L2}<b class="neg">${fU(took)}</b><small><bdi>${E(took)}</bdi></small></div><div>${t('leftIn')}<b class="pos">${fU(left)}</b><small><bdi>${E(left)}</bdi></small></div></div>`}}
     return tile(p,head,sub,inner,'',p.credit?bar:null,p.credit?'':fAlt(p.id,b),summ)});
