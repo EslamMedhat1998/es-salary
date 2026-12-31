@@ -786,9 +786,10 @@ function renderHome(){
     const inner=p.credit?`${extra}<div class="m"><span class="s">${mline(p.id)}</span></div>`:`${isE(p.id)?'':wasNow2(b)}${extra}${p.id===lentPk()||p.id==='cib'?`<div class="m"><span class="s">${mline(p.id)}</span></div>`:''}`;
     let summ='',spct=null;
     if(!isE(p.id)&&!p.sav){const E=v=>fE(v*R());let put,took,left,L1,L2;
-      if(p.id===SAL){const {lots}=salLots();const nx=addM(vm,1);const pm=S.tx.filter(x=>x.pocket===p.id&&x.kind==='in'&&x.month<=nx).map(x=>x.month).sort().pop()||vm;
-        put=S.tx.filter(x=>x.pocket===p.id&&x.kind==='in'&&x.month===pm).reduce((a,x)=>a+amt(x,p.id),0);left=Math.max(lots[pm]||0,0);
-        took=S.tx.reduce((a,x)=>a+(x.pocket===p.id&&x.lots?x.lots.filter(z=>z.lot===pm).reduce((c,z)=>c+z.v,0):0),0);L1=t('cameIn')+' · '+esc(lotLabel(pm));L2=t('spentFrom')}
+      if(p.id===SAL){const nx=addM(vm,1);const LK=x=>x.lot||x.month;const all=S.tx.filter(x=>x.pocket===p.id&&x.kind==='in'&&x.month<=nx).sort((a,b)=>a.date.localeCompare(b.date)||(a.ts||0)-(b.ts||0));const pm=all.length?LK(all[all.length-1]):vm;
+        const ld=all.length?all[all.length-1].date:'';const ins=all.filter(x=>LK(x)===pm&&dayDiff(x.date,ld)<=3);put=ins.reduce((a,x)=>a+amt(x,p.id),0);const d0=ins.map(x=>x.date).sort()[0]||'';
+        took=S.tx.filter(x=>x.pocket===p.id&&x.date>=d0&&(x.kind==='out'||x.kind==='move'||(x.kind==='gold'&&x.side==='buy'&&x.usd))).reduce((a,x)=>a+amt(x,p.id),0);
+        left=Math.max(0,Math.min(b,put-took));L1=t('cameIn')+' · '+esc(lotLabel(pm));L2=t('spentFrom')}
       else{put=ms.inn;took=ms.out;left=b;L1=t('putIn2');L2=t('tookOut2')}
       if(put>0){spct=Math.round(Math.min(100,left/put*100));summ=`<div class="pbar"><i style="width:${spct}%"></i></div><div class="l3"><div>${L1}<b>${fU(put)}</b><small><bdi>${E(put)}</bdi></small></div><div>${L2}<b class="neg">${fU(took)}</b><small><bdi>${E(took)}</bdi></small></div><div>${t('leftIn')}<b class="pos">${fU(left)}</b><small><bdi>${E(left)}</bdi></small></div></div>`}}
     return tile(p,head,sub,inner,'',p.credit?bar:null,p.credit?'':fAlt(p.id,b),summ)});
@@ -1014,9 +1015,10 @@ $('#tSave').onclick=()=>{
   if(lotPk(tFrom)&&tk!=='in'){const v=isE(tFrom)?(c==='EGP'?a:a*r):o.usd;o.lots=splitLots(v,tLot,ed&&ed.id,tFrom)}else o.lots=null;
   if(ed&&ed.kind==='in'&&ed.group&&o.month!==ed.month){S.tx.forEach(y=>{if(y.group===ed.group&&y!==ed)y.month=o.month})}
   let sv;if(ed&&ed.old){keepBal(()=>Object.assign(ed,o));sv=ed}else if(ed){Object.assign(ed,o);sv=ed}else{sv={id:uid(),ts:Date.now(),...o};S.tx.push(sv)}
+  {const fe=S.tx.find(y=>y.feeFor===sv.id);if(fe){if(sv.via!=='ip')S.tx=S.tx.filter(y=>y!==fe);else{const v=sv.orig!=null?sv.orig:sv.usd*(sv.rate||R());fe.orig=ipFee(v);fe.usd=Math.round(fe.orig/(fe.rate||R())*10000)/10000;fe.date=sv.date;fe.month=sv.month}}}
   ipFeeFix(sv);
   S.lastCur=c;save();close();vm=o.month;render();toast(t('saved'))};
-$('#tDel').onclick=()=>{if(!ed||!confirm(t('confirmDel')))return;const x0=ed;if(x0.old)keepBal(()=>{S.tx=S.tx.filter(x=>x!==x0)});else S.tx=S.tx.filter(x=>x!==ed);save();close();render();toast(t('deleted'))};
+$('#tDel').onclick=()=>{if(!ed||!confirm(t('confirmDel')))return;const x0=ed;{const fk=y=>y.feeFor===x0.id||(x0.smsId&&y.smsId===x0.smsId+'-fee');S.tx=S.tx.filter(y=>!fk(y))}if(x0.old)keepBal(()=>{S.tx=S.tx.filter(x=>x!==x0)});else S.tx=S.tx.filter(x=>x!==ed);save();close();render();toast(t('deleted'))};
 
 /* deposit split */
 function openDep(){
